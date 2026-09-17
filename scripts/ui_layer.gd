@@ -23,7 +23,7 @@ func _ready() -> void:
 	user_interface.visible = true
 	settings_menu.visible = false
 	actions_menu.visible = false
-	tutorial.visible = false
+
 
 func _pause_game() -> void:
 	get_tree().paused = true
