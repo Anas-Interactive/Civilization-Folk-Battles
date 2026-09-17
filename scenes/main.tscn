@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://jbtltnr7ag8c"]
+[gd_scene load_steps=25 format=3 uid="uid://jbtltnr7ag8c"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_5huqx"]
 [ext_resource type="PackedScene" uid="uid://yu80cctsxho6" path="res://scenes/camera.tscn" id="2_eceig"]
@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://scripts/ui_elements/switch_turn_transition.gd" id="8_yokiu"]
 [ext_resource type="Script" path="res://scripts/fog_thick_layer.gd" id="9_dmyyu"]
 [ext_resource type="PackedScene" uid="uid://bph0olvwfmg4n" path="res://scenes/ui/user_interface.tscn" id="11_d6vjx"]
+[ext_resource type="PackedScene" path="res://scenes/ui/tutorial.tscn" id="17_tutorial"]
 [ext_resource type="Script" path="res://scripts/city_layer.gd" id="12_nt62r"]
 [ext_resource type="Script" path="res://scripts/players_manager.gd" id="15_u1y2v"]
 [ext_resource type="Script" path="res://scripts/unit_layer.gd" id="16_fle2d"]
@@ -132,6 +133,9 @@ visible = false
 offset_left = 0.0
 offset_right = 0.0
 
+[node name="Tutorial" parent="UILayer" instance=ExtResource("17_tutorial")]
+visible = false
+
 [node name="ActionsMenu" parent="UILayer" instance=ExtResource("8_ne3ku")]
 visible = false
 
@@ -217,6 +221,8 @@ volume_db = -15.0
 [connection signal="open_settings" from="UILayer/UserInterface" to="." method="_on_user_interface_open_settings"]
 [connection signal="open_settings" from="UILayer/UserInterface" to="UILayer" method="_on_user_interface_open_settings"]
 [connection signal="exit_settings" from="UILayer/SettingsMenu" to="UILayer" method="_on_settings_menu_exit_settings"]
+[connection signal="open_tutorial" from="UILayer/SettingsMenu" to="UILayer" method="_on_settings_menu_open_tutorial"]
+[connection signal="closed" from="UILayer/Tutorial" to="UILayer" method="_on_tutorial_closed"]
 [connection signal="exit_to_menu" from="UILayer/SettingsMenu" to="UILayer" method="_on_settings_menu_exit_to_menu"]
 [connection signal="load_game" from="UILayer/SettingsMenu" to="UILayer" method="_on_settings_menu_load_game"]
 [connection signal="master_volume_changed" from="UILayer/SettingsMenu" to="UILayer" method="_on_settings_menu_master_volume_changed"]

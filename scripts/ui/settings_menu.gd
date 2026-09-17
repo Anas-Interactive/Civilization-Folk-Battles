@@ -15,6 +15,7 @@ signal exit_settings
 signal save_game
 signal load_game
 signal exit_to_menu
+signal open_tutorial
 signal master_volume_changed(volume:float)
 signal sfx_volume_changed(volume:float)
 
@@ -47,6 +48,10 @@ func _on_load_game_button_pressed() -> void:
 	prompt_type = Prompt_Type.LOAD_GAME
 	center.visible = false
 	prompt.visible = true
+
+func _on_tutorial_button_pressed() -> void:
+	center.visible = false
+	open_tutorial.emit()
 
 func _on_main_menu_button_pressed() -> void:
 	prompt.setPrompt("Do you want to exit to main menu?\nAll unsaved progress will be lost.")

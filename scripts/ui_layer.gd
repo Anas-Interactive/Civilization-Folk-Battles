@@ -3,6 +3,7 @@ extends CanvasLayer
 @onready var user_interface = $UserInterface
 @onready var settings_menu = $SettingsMenu
 @onready var actions_menu = $ActionsMenu
+@onready var tutorial = $Tutorial
 
 signal save_game
 signal load_game
@@ -22,6 +23,7 @@ func _ready() -> void:
 	user_interface.visible = true
 	settings_menu.visible = false
 	actions_menu.visible = false
+	tutorial.visible = false
 
 func _pause_game() -> void:
 	get_tree().paused = true
@@ -44,6 +46,14 @@ func _on_user_interface_open_settings() -> void:
 func _on_user_interface_open_actions_menu() -> void:
 	_pause_game()
 	actions_menu.visible = true
+
+func _on_settings_menu_open_tutorial() -> void:
+	settings_menu.visible = false
+	tutorial.open()
+
+func _on_tutorial_closed() -> void:
+	settings_menu.visible = true
+	settings_menu.center.visible = true
 
 func _on_user_interface_end_turn() -> void:
 	end_player_turn.emit()
