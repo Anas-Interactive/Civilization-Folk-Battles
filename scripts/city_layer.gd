@@ -29,7 +29,16 @@ func add_city(coords: Vector2i, city_owner: Player, city_name = "") -> void:
 	new_city.set_city_owner(city_owner)
 	new_city.city_coords = coords
 	new_city.position = map_to_local(coords)
+	_reveal_city_area(new_city)
 	new_city.destroyed.connect(_on_city_destroyed)
+
+func _reveal_city_area(city: City) -> void:
+	for x in range(-city.city_radius, city.city_radius + 1):
+		for y in range(-city.city_radius, city.city_radius + 1):
+			if Vector2(x, y).length() <= city.city_radius:
+				var cell := city.city_coords + Vector2i(x, y)
+				if cell not in city.city_owner.uncovered_cells:
+					city.city_owner.uncovered_cells.append(cell)
 
 func _on_city_destroyed(city:City):
 	await city.tree_exited
