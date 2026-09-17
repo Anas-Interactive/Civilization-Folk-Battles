@@ -53,7 +53,6 @@ func _on_settings_menu_open_tutorial() -> void:
 
 func _on_tutorial_closed() -> void:
 	settings_menu.visible = true
-	settings_menu.center.visible = true
 
 func _on_user_interface_end_turn() -> void:
 	end_player_turn.emit()
