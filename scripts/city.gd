@@ -124,7 +124,10 @@ func set_city_radius(new_radius: int):
 #scan city area for resources, check type and increase production for found resources
 func _on_area_2d_body_shape_entered(body_rid: RID, _body: Node2D, _body_shape_index: int, _local_shape_index: int) -> void:
 	var cell:Vector2i=(resource_layer.get_coords_for_body_rid(body_rid))
-	var resource_type:String=resource_layer.get_cell_tile_data(cell).get_custom_data("resource_type")
+	var tile_data:TileData=resource_layer.get_cell_tile_data(cell)
+	if tile_data==null:
+		return
+	var resource_type:String=tile_data.get_custom_data("resource_type")
 	match resource_type:
 		"food":food_production+=1
 		"wood":wood_production+=1
