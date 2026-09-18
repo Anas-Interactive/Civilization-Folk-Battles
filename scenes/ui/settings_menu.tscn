@@ -1,12 +1,12 @@
-[gd_scene load_steps=12 format=3 uid="uid://bax4eb2fu5jv0"]
+[gd_scene format=3 uid="uid://bax4eb2fu5jv0"]
 
-[ext_resource type="Script" path="res://scripts/ui/settings_menu.gd" id="1_il05q"]
-[ext_resource type="Shader" path="res://resources/shaders/menu_shader.gdshader" id="1_wsxdi"]
+[ext_resource type="Script" uid="uid://beqvhcu3rpyxd" path="res://scripts/ui/settings_menu.gd" id="1_il05q"]
+[ext_resource type="Shader" uid="uid://7bml4dfjocr" path="res://resources/shaders/menu_shader.gdshader" id="1_wsxdi"]
 [ext_resource type="Texture2D" uid="uid://bsjx75srq732h" path="res://img/ui/TitleBox_64x16.png" id="2_kluay"]
 [ext_resource type="Texture2D" uid="uid://bkqyvio06d3aa" path="res://img/ui/QuitIcon.png" id="3_jtdat"]
 [ext_resource type="Theme" uid="uid://xtw2il5ua0g5" path="res://resources/themes/panel_theme.tres" id="3_or00f"]
-[ext_resource type="Script" path="res://scripts/ui_elements/sound_button.gd" id="4_7xoeo"]
-[ext_resource type="Script" path="res://scripts/ui_elements/sound_h_slider.gd" id="5_ygugn"]
+[ext_resource type="Script" uid="uid://dbwx1lkr0b8dj" path="res://scripts/ui_elements/sound_button.gd" id="4_7xoeo"]
+[ext_resource type="Script" uid="uid://bvclle85su1y6" path="res://scripts/ui_elements/sound_h_slider.gd" id="5_ygugn"]
 [ext_resource type="PackedScene" uid="uid://cd7v1b6dnp601" path="res://scenes/ui/prompt_window.tscn" id="6_5bjdp"]
 [ext_resource type="AudioStream" uid="uid://bek6q465xatap" path="res://audio/button_no_press.ogg" id="8_uh88h"]
 
@@ -16,7 +16,7 @@ shader_parameter/lod = 2.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_en5rl"]
 
-[node name="SettingsMenu" type="Control"]
+[node name="SettingsMenu" type="Control" unique_id=1860981619]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -29,7 +29,7 @@ grow_vertical = 2
 script = ExtResource("1_il05q")
 metadata/_edit_lock_ = true
 
-[node name="Blur" type="ColorRect" parent="."]
+[node name="Blur" type="ColorRect" parent="." unique_id=2016040166]
 material = SubResource("ShaderMaterial_qdxgk")
 layout_mode = 1
 anchors_preset = 15
@@ -41,7 +41,7 @@ grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_lock_ = true
 
-[node name="Center" type="Control" parent="."]
+[node name="Center" type="Control" parent="." unique_id=2037576451]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -56,7 +56,7 @@ grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_lock_ = true
 
-[node name="PanelContainer" type="PanelContainer" parent="Center"]
+[node name="PanelContainer" type="PanelContainer" parent="Center" unique_id=1228004679]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -73,11 +73,11 @@ size_flags_vertical = 3
 theme = ExtResource("3_or00f")
 metadata/_edit_lock_ = true
 
-[node name="Content" type="VBoxContainer" parent="Center/PanelContainer"]
+[node name="Content" type="VBoxContainer" parent="Center/PanelContainer" unique_id=305319134]
 layout_mode = 2
 theme_override_constants/separation = 15
 
-[node name="SaveGameButton" type="Button" parent="Center/PanelContainer/Content"]
+[node name="SaveGameButton" type="Button" parent="Center/PanelContainer/Content" unique_id=67729561]
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
@@ -85,7 +85,7 @@ text = "Save game"
 icon_alignment = 1
 script = ExtResource("4_7xoeo")
 
-[node name="LoadGameButton" type="Button" parent="Center/PanelContainer/Content"]
+[node name="LoadGameButton" type="Button" parent="Center/PanelContainer/Content" unique_id=1018477307]
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
@@ -93,30 +93,22 @@ text = "Load game"
 icon_alignment = 1
 script = ExtResource("4_7xoeo")
 
-[node name="TutorialButton" type="Button" parent="Center/PanelContainer/Content"]
-layout_mode = 2
-size_flags_horizontal = 4
-focus_mode = 0
-text = "How to play"
-icon_alignment = 1
-script = ExtResource("4_7xoeo")
-
-[node name="VolumeContainer" type="VBoxContainer" parent="Center/PanelContainer/Content"]
+[node name="VolumeContainer" type="VBoxContainer" parent="Center/PanelContainer/Content" unique_id=1523621618]
 layout_mode = 2
 theme_override_constants/separation = -5
 
-[node name="MasterVolumeLabel" type="Label" parent="Center/PanelContainer/Content/VolumeContainer"]
+[node name="MasterVolumeLabel" type="Label" parent="Center/PanelContainer/Content/VolumeContainer" unique_id=496538426]
 layout_mode = 2
 theme_override_constants/outline_size = 8
 text = "Master volume"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MasterVolume" type="HBoxContainer" parent="Center/PanelContainer/Content/VolumeContainer"]
+[node name="MasterVolume" type="HBoxContainer" parent="Center/PanelContainer/Content/VolumeContainer" unique_id=1617841140]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="MasterVolumeSlider" type="HSlider" parent="Center/PanelContainer/Content/VolumeContainer/MasterVolume"]
+[node name="MasterVolumeSlider" type="HSlider" parent="Center/PanelContainer/Content/VolumeContainer/MasterVolume" unique_id=695649775]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -124,7 +116,7 @@ focus_mode = 0
 value = 100.0
 script = ExtResource("5_ygugn")
 
-[node name="MasterVolumeValue" type="Label" parent="Center/PanelContainer/Content/VolumeContainer/MasterVolume"]
+[node name="MasterVolumeValue" type="Label" parent="Center/PanelContainer/Content/VolumeContainer/MasterVolume" unique_id=789303771]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "100
@@ -132,18 +124,18 @@ text = "100
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SFXVolumeLabel" type="Label" parent="Center/PanelContainer/Content/VolumeContainer"]
+[node name="SFXVolumeLabel" type="Label" parent="Center/PanelContainer/Content/VolumeContainer" unique_id=1453062642]
 layout_mode = 2
 text = "Sound effects volume
 "
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SFXVolume" type="HBoxContainer" parent="Center/PanelContainer/Content/VolumeContainer"]
+[node name="SFXVolume" type="HBoxContainer" parent="Center/PanelContainer/Content/VolumeContainer" unique_id=942529231]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="SFXVolumeSlider" type="HSlider" parent="Center/PanelContainer/Content/VolumeContainer/SFXVolume"]
+[node name="SFXVolumeSlider" type="HSlider" parent="Center/PanelContainer/Content/VolumeContainer/SFXVolume" unique_id=140566667]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -151,7 +143,7 @@ focus_mode = 0
 value = 100.0
 script = ExtResource("5_ygugn")
 
-[node name="FxVolumeValue" type="Label" parent="Center/PanelContainer/Content/VolumeContainer/SFXVolume"]
+[node name="FxVolumeValue" type="Label" parent="Center/PanelContainer/Content/VolumeContainer/SFXVolume" unique_id=1273907700]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "100
@@ -159,7 +151,7 @@ text = "100
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MainMenuButton" type="Button" parent="Center/PanelContainer/Content"]
+[node name="MainMenuButton" type="Button" parent="Center/PanelContainer/Content" unique_id=1821356570]
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
@@ -167,7 +159,7 @@ text = "Exit to menu"
 icon_alignment = 1
 script = ExtResource("4_7xoeo")
 
-[node name="MenuTitle" type="MarginContainer" parent="Center"]
+[node name="MenuTitle" type="MarginContainer" parent="Center" unique_id=332169118]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -181,12 +173,12 @@ size_flags_vertical = 4
 theme = ExtResource("3_or00f")
 metadata/_edit_lock_ = true
 
-[node name="TitleBox" type="TextureRect" parent="Center/MenuTitle"]
+[node name="TitleBox" type="TextureRect" parent="Center/MenuTitle" unique_id=1341958787]
 layout_mode = 2
 texture = ExtResource("2_kluay")
 expand_mode = 5
 
-[node name="TitleLabel" type="Label" parent="Center/MenuTitle"]
+[node name="TitleLabel" type="Label" parent="Center/MenuTitle" unique_id=243664660]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/outline_size = 10
@@ -195,7 +187,7 @@ text = "     Settings     "
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ExitButton" type="Button" parent="Center"]
+[node name="ExitButton" type="Button" parent="Center" unique_id=1495849630]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -213,13 +205,12 @@ expand_icon = true
 script = ExtResource("4_7xoeo")
 press_sound = ExtResource("8_uh88h")
 
-[node name="Prompt" parent="." instance=ExtResource("6_5bjdp")]
+[node name="Prompt" parent="." unique_id=527908715 instance=ExtResource("6_5bjdp")]
 visible = false
 layout_mode = 1
 
 [connection signal="pressed" from="Center/PanelContainer/Content/SaveGameButton" to="." method="_on_save_game_button_pressed"]
 [connection signal="pressed" from="Center/PanelContainer/Content/LoadGameButton" to="." method="_on_load_game_button_pressed"]
-[connection signal="pressed" from="Center/PanelContainer/Content/TutorialButton" to="." method="_on_tutorial_button_pressed"]
 [connection signal="value_changed" from="Center/PanelContainer/Content/VolumeContainer/MasterVolume/MasterVolumeSlider" to="." method="_on_master_volume_slider_value_changed"]
 [connection signal="value_changed" from="Center/PanelContainer/Content/VolumeContainer/SFXVolume/SFXVolumeSlider" to="." method="_on_sfx_volume_slider_value_changed"]
 [connection signal="pressed" from="Center/PanelContainer/Content/MainMenuButton" to="." method="_on_main_menu_button_pressed"]

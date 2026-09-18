@@ -1,17 +1,17 @@
-[gd_scene load_steps=18 format=3 uid="uid://bbcrrbfv3lx2x"]
+[gd_scene format=3 uid="uid://bbcrrbfv3lx2x"]
 
-[ext_resource type="Script" path="res://scripts/recruitment_menu.gd" id="1_yovak"]
-[ext_resource type="Shader" path="res://resources/shaders/menu_shader.gdshader" id="2_4xh8q"]
+[ext_resource type="Script" uid="uid://b2jgrsi3hyrgm" path="res://scripts/recruitment_menu.gd" id="1_yovak"]
+[ext_resource type="Shader" uid="uid://7bml4dfjocr" path="res://resources/shaders/menu_shader.gdshader" id="2_4xh8q"]
 [ext_resource type="Theme" uid="uid://xtw2il5ua0g5" path="res://resources/themes/panel_theme.tres" id="3_a08da"]
 [ext_resource type="Theme" uid="uid://ch03rvsjj8k6x" path="res://resources/themes/item_list_theme.tres" id="4_i74qs"]
-[ext_resource type="Script" path="res://scripts/ui_elements/sound_item_list.gd" id="5_pfkpg"]
+[ext_resource type="Script" uid="uid://cwndnrs3resst" path="res://scripts/ui_elements/sound_item_list.gd" id="5_pfkpg"]
 [ext_resource type="Texture2D" uid="uid://dtuvpu0ftqv3a" path="res://img/ui/icons.png" id="6_0ornp"]
-[ext_resource type="Script" path="res://scripts/ui_elements/sound_button.gd" id="7_qc207"]
+[ext_resource type="Script" uid="uid://dbwx1lkr0b8dj" path="res://scripts/ui_elements/sound_button.gd" id="7_qc207"]
 [ext_resource type="Texture2D" uid="uid://bsjx75srq732h" path="res://img/ui/TitleBox_64x16.png" id="8_6fvj7"]
 [ext_resource type="Texture2D" uid="uid://bkqyvio06d3aa" path="res://img/ui/QuitIcon.png" id="9_6svsa"]
 [ext_resource type="AudioStream" uid="uid://bek6q465xatap" path="res://audio/button_no_press.ogg" id="10_u2x0k"]
 [ext_resource type="PackedScene" uid="uid://cd7v1b6dnp601" path="res://scenes/ui/prompt_window.tscn" id="11_82hq1"]
-[ext_resource type="Script" path="res://scripts/ui/unit_manager.gd" id="13_jhemu"]
+[ext_resource type="Script" uid="uid://8o1ckno2b7y2" path="res://scripts/ui/unit_manager.gd" id="13_jhemu"]
 [ext_resource type="AudioStream" uid="uid://bg6usvtgw3106" path="res://audio/recruit.ogg" id="13_lnl00"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fgfvw"]
@@ -28,7 +28,7 @@ region = Rect2(3, 483, 26, 26)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3pjb1"]
 
-[node name="RecruitmentMenu" type="Control"]
+[node name="RecruitmentMenu" type="Control" unique_id=238828388]
 process_mode = 3
 texture_filter = 1
 layout_mode = 3
@@ -39,7 +39,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_yovak")
 
-[node name="Blur" type="ColorRect" parent="."]
+[node name="Blur" type="ColorRect" parent="." unique_id=1363274997]
 material = SubResource("ShaderMaterial_fgfvw")
 layout_mode = 1
 anchors_preset = 15
@@ -51,7 +51,7 @@ grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_lock_ = true
 
-[node name="Center" type="Control" parent="."]
+[node name="Center" type="Control" parent="." unique_id=1981799182]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -66,7 +66,7 @@ grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_lock_ = true
 
-[node name="CenterContainer" type="CenterContainer" parent="Center"]
+[node name="CenterContainer" type="CenterContainer" parent="Center" unique_id=825302572]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -80,25 +80,25 @@ offset_bottom = 310.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="Center/CenterContainer"]
+[node name="PanelContainer" type="PanelContainer" parent="Center/CenterContainer" unique_id=1562576999]
 layout_mode = 2
 theme = ExtResource("3_a08da")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Center/CenterContainer/PanelContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Center/CenterContainer/PanelContainer" unique_id=1157416609]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="VBoxBuildings" type="VBoxContainer" parent="Center/CenterContainer/PanelContainer/HBoxContainer"]
+[node name="VBoxBuildings" type="VBoxContainer" parent="Center/CenterContainer/PanelContainer/HBoxContainer" unique_id=2106585283]
 custom_minimum_size = Vector2(250, 400)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Label" type="Label" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxBuildings"]
+[node name="Label" type="Label" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxBuildings" unique_id=1805416706]
 layout_mode = 2
 text = "Recruit"
 horizontal_alignment = 1
 
-[node name="BuildingList" type="ItemList" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxBuildings"]
+[node name="BuildingList" type="ItemList" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxBuildings" unique_id=761823581]
 layout_mode = 2
 size_flags_vertical = 3
 focus_mode = 1
@@ -108,73 +108,73 @@ allow_search = false
 fixed_icon_size = Vector2i(64, 64)
 script = ExtResource("5_pfkpg")
 
-[node name="VBoxInfo" type="VBoxContainer" parent="Center/CenterContainer/PanelContainer/HBoxContainer"]
+[node name="VBoxInfo" type="VBoxContainer" parent="Center/CenterContainer/PanelContainer/HBoxContainer" unique_id=1536704230]
 custom_minimum_size = Vector2(250, 400)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Label" type="Label" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxInfo"]
+[node name="Label" type="Label" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxInfo" unique_id=2126934965]
 layout_mode = 2
 text = "Info"
 horizontal_alignment = 1
 
-[node name="DescriptionLabel" type="Label" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxInfo"]
+[node name="DescriptionLabel" type="Label" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxInfo" unique_id=1087025216]
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Description"
 horizontal_alignment = 1
 
-[node name="Description" type="Label" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxInfo"]
+[node name="Description" type="Label" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxInfo" unique_id=2004697837]
 custom_minimum_size = Vector2(250, 100)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 autowrap_mode = 2
 
-[node name="CostLabel" type="Label" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxInfo"]
+[node name="CostLabel" type="Label" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxInfo" unique_id=186860787]
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Cost"
 horizontal_alignment = 1
 
-[node name="HBoxCostInfo" type="HBoxContainer" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxInfo"]
+[node name="HBoxCostInfo" type="HBoxContainer" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxInfo" unique_id=2121713768]
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxInfo/HBoxCostInfo"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxInfo/HBoxCostInfo" unique_id=2088493885]
 layout_mode = 2
 
-[node name="HBoxGold" type="HBoxContainer" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxInfo/HBoxCostInfo/VBoxContainer"]
+[node name="HBoxGold" type="HBoxContainer" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxInfo/HBoxCostInfo/VBoxContainer" unique_id=236462348]
 layout_mode = 2
 
-[node name="GoldTexture" type="TextureRect" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxInfo/HBoxCostInfo/VBoxContainer/HBoxGold"]
+[node name="GoldTexture" type="TextureRect" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxInfo/HBoxCostInfo/VBoxContainer/HBoxGold" unique_id=1992912727]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture = SubResource("AtlasTexture_cs5v2")
 
-[node name="GoldCost" type="Label" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxInfo/HBoxCostInfo/VBoxContainer/HBoxGold"]
+[node name="GoldCost" type="Label" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxInfo/HBoxCostInfo/VBoxContainer/HBoxGold" unique_id=1615540319]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "0"
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxInfo/HBoxCostInfo"]
+[node name="VBoxContainer2" type="VBoxContainer" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxInfo/HBoxCostInfo" unique_id=1432125906]
 layout_mode = 2
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxInfo/HBoxCostInfo/VBoxContainer2"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxInfo/HBoxCostInfo/VBoxContainer2" unique_id=825068832]
 layout_mode = 2
 
-[node name="FoodTexture" type="TextureRect" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxInfo/HBoxCostInfo/VBoxContainer2/HBoxContainer2"]
+[node name="FoodTexture" type="TextureRect" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxInfo/HBoxCostInfo/VBoxContainer2/HBoxContainer2" unique_id=814961052]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture = SubResource("AtlasTexture_mrtq5")
 
-[node name="FoodCost" type="Label" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxInfo/HBoxCostInfo/VBoxContainer2/HBoxContainer2"]
+[node name="FoodCost" type="Label" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxInfo/HBoxCostInfo/VBoxContainer2/HBoxContainer2" unique_id=1684734840]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "0"
 
-[node name="ButtonBuild" type="Button" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxInfo"]
+[node name="ButtonBuild" type="Button" parent="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxInfo" unique_id=43103078]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 10
@@ -184,7 +184,7 @@ text = "Recruit"
 script = ExtResource("7_qc207")
 press_sound = ExtResource("13_lnl00")
 
-[node name="MenuTitle" type="MarginContainer" parent="Center"]
+[node name="MenuTitle" type="MarginContainer" parent="Center" unique_id=1238511440]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -198,12 +198,12 @@ size_flags_vertical = 4
 theme = ExtResource("3_a08da")
 metadata/_edit_lock_ = true
 
-[node name="TitleBox" type="TextureRect" parent="Center/MenuTitle"]
+[node name="TitleBox" type="TextureRect" parent="Center/MenuTitle" unique_id=112746283]
 layout_mode = 2
 texture = ExtResource("8_6fvj7")
 expand_mode = 5
 
-[node name="TitleLabel" type="Label" parent="Center/MenuTitle"]
+[node name="TitleLabel" type="Label" parent="Center/MenuTitle" unique_id=4341989]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/outline_size = 10
@@ -212,7 +212,7 @@ text = "Units"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ExitButton" type="Button" parent="Center"]
+[node name="ExitButton" type="Button" parent="Center" unique_id=242174399]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -230,12 +230,12 @@ expand_icon = true
 script = ExtResource("7_qc207")
 press_sound = ExtResource("10_u2x0k")
 
-[node name="PromptWindow" parent="." instance=ExtResource("11_82hq1")]
+[node name="PromptWindow" parent="." unique_id=967742182 instance=ExtResource("11_82hq1")]
 visible = false
 layout_mode = 1
 text = "Destroy selected building?"
 
-[node name="UnitManager" type="Node" parent="."]
+[node name="UnitManager" type="Node" parent="." unique_id=664731028]
 script = ExtResource("13_jhemu")
 
 [connection signal="empty_clicked" from="Center/CenterContainer/PanelContainer/HBoxContainer/VBoxBuildings/BuildingList" to="." method="_on_building_list_empty_clicked"]

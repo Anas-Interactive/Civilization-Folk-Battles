@@ -1,9 +1,9 @@
-[gd_scene load_steps=13 format=3 uid="uid://bebutuhclaa82"]
+[gd_scene format=3 uid="uid://bebutuhclaa82"]
 
-[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_s5nxq"]
+[ext_resource type="Script" uid="uid://drqcuruw42ro" path="res://scripts/main_menu.gd" id="1_s5nxq"]
 [ext_resource type="Texture2D" uid="uid://64e48kswdfg2" path="res://img/parchment_bg.png" id="1_uygr0"]
 [ext_resource type="Texture2D" uid="uid://dridpjveyvaye" path="res://img/logo/logo.png" id="2_qboyk"]
-[ext_resource type="Script" path="res://scripts/ui_elements/sound_button.gd" id="3_gse2u"]
+[ext_resource type="Script" uid="uid://dbwx1lkr0b8dj" path="res://scripts/ui_elements/sound_button.gd" id="3_gse2u"]
 [ext_resource type="Theme" uid="uid://xtw2il5ua0g5" path="res://resources/themes/panel_theme.tres" id="4_qsocg"]
 [ext_resource type="PackedScene" uid="uid://cd7v1b6dnp601" path="res://scenes/ui/prompt_window.tscn" id="5_hbqgk"]
 [ext_resource type="Theme" uid="uid://5qu464eye42a" path="res://resources/themes/city_menu_bar_theme.tres" id="5_ly7pc"]
@@ -15,7 +15,7 @@
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_atkl6"]
 
-[node name="MainMenu" type="Control"]
+[node name="MainMenu" type="Control" unique_id=348638790]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,7 +25,7 @@ grow_vertical = 2
 theme = ExtResource("8_08xtd")
 script = ExtResource("1_s5nxq")
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1687541849]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -34,7 +34,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_uygr0")
 
-[node name="logo" type="TextureRect" parent="TextureRect"]
+[node name="logo" type="TextureRect" parent="TextureRect" unique_id=99592243]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -45,7 +45,7 @@ offset_bottom = 384.0
 grow_horizontal = 2
 texture = ExtResource("2_qboyk")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=239610822]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -61,35 +61,35 @@ grow_vertical = 0
 size_flags_horizontal = 4
 theme = ExtResource("4_qsocg")
 
-[node name="NewGame" type="Button" parent="VBoxContainer"]
+[node name="NewGame" type="Button" parent="VBoxContainer" unique_id=1836570985]
 layout_mode = 2
 size_flags_vertical = 0
 focus_mode = 0
 text = "New Game"
 script = ExtResource("3_gse2u")
 
-[node name="LoadGame" type="Button" parent="VBoxContainer"]
+[node name="LoadGame" type="Button" parent="VBoxContainer" unique_id=1042875125]
 layout_mode = 2
 size_flags_vertical = 10
 focus_mode = 0
 text = "Load Game"
 script = ExtResource("3_gse2u")
 
-[node name="Credits" type="Button" parent="VBoxContainer"]
+[node name="Credits" type="Button" parent="VBoxContainer" unique_id=299560996]
 layout_mode = 2
 size_flags_vertical = 10
 focus_mode = 0
 text = "Credits"
 script = ExtResource("3_gse2u")
 
-[node name="Exit" type="Button" parent="VBoxContainer"]
+[node name="Exit" type="Button" parent="VBoxContainer" unique_id=458404078]
 layout_mode = 2
 size_flags_vertical = 10
 focus_mode = 0
 text = "Exit game"
 script = ExtResource("3_gse2u")
 
-[node name="NewGameSettings" type="VBoxContainer" parent="."]
+[node name="NewGameSettings" type="VBoxContainer" parent="." unique_id=730336462]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -106,7 +106,7 @@ grow_vertical = 2
 size_flags_horizontal = 4
 theme = ExtResource("4_qsocg")
 
-[node name="labelWidth" type="RichTextLabel" parent="NewGameSettings"]
+[node name="labelWidth" type="RichTextLabel" parent="NewGameSettings" unique_id=655011510]
 layout_mode = 2
 theme_override_constants/outline_size = 10
 theme_override_fonts/normal_font = ExtResource("6_1wtww")
@@ -115,7 +115,7 @@ bbcode_enabled = true
 text = "[center]Map Seed:[/center]"
 fit_content = true
 
-[node name="MapSeed" type="LineEdit" parent="NewGameSettings"]
+[node name="MapSeed" type="LineEdit" parent="NewGameSettings" unique_id=625369668]
 custom_minimum_size = Vector2(50, 75)
 layout_mode = 2
 theme = ExtResource("8_08xtd")
@@ -123,7 +123,7 @@ placeholder_text = "Seed"
 alignment = 1
 max_length = 15
 
-[node name="labelPlayer" type="RichTextLabel" parent="NewGameSettings"]
+[node name="labelPlayer" type="RichTextLabel" parent="NewGameSettings" unique_id=276163297]
 layout_mode = 2
 theme_override_constants/outline_size = 10
 theme_override_fonts/normal_font = ExtResource("6_1wtww")
@@ -132,7 +132,7 @@ bbcode_enabled = true
 text = "[center]Number of Players:[/center]"
 fit_content = true
 
-[node name="Player" type="SpinBox" parent="NewGameSettings"]
+[node name="Player" type="SpinBox" parent="NewGameSettings" unique_id=194900779]
 custom_minimum_size = Vector2(50, 75)
 layout_mode = 2
 theme = ExtResource("8_08xtd")
@@ -142,7 +142,7 @@ max_value = 4.0
 value = 2.0
 alignment = 1
 
-[node name="labelHeight" type="RichTextLabel" parent="NewGameSettings"]
+[node name="labelHeight" type="RichTextLabel" parent="NewGameSettings" unique_id=710584496]
 layout_mode = 2
 theme_override_constants/outline_size = 10
 theme_override_fonts/normal_font = ExtResource("6_1wtww")
@@ -151,12 +151,12 @@ bbcode_enabled = true
 text = "[center]Map Size:[/center]"
 fit_content = true
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="NewGameSettings"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="NewGameSettings" unique_id=1918963729]
 custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
 size_flags_vertical = 6
 
-[node name="MapSize" type="OptionButton" parent="NewGameSettings/HBoxContainer2"]
+[node name="MapSize" type="OptionButton" parent="NewGameSettings/HBoxContainer2" unique_id=94980288]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -166,21 +166,22 @@ alignment = 1
 selected = 0
 item_count = 3
 popup/item_0/text = "Small"
+popup/item_0/id = 0
 popup/item_1/text = "Medium"
 popup/item_1/id = 1
 popup/item_2/text = "Large"
 popup/item_2/id = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="NewGameSettings"]
+[node name="VBoxContainer" type="VBoxContainer" parent="NewGameSettings" unique_id=625234078]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="NewGameSettings"]
+[node name="HBoxContainer" type="HBoxContainer" parent="NewGameSettings" unique_id=847999917]
 custom_minimum_size = Vector2(290, 75)
 layout_mode = 2
 theme_override_constants/separation = 30
 
-[node name="Back" type="Button" parent="NewGameSettings/HBoxContainer"]
+[node name="Back" type="Button" parent="NewGameSettings/HBoxContainer" unique_id=1743826426]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -190,7 +191,7 @@ theme = ExtResource("5_ly7pc")
 text = "Back"
 script = ExtResource("3_gse2u")
 
-[node name="Next" type="Button" parent="NewGameSettings/HBoxContainer"]
+[node name="Next" type="Button" parent="NewGameSettings/HBoxContainer" unique_id=441543796]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -200,7 +201,7 @@ theme = ExtResource("5_ly7pc")
 text = "Next"
 script = ExtResource("3_gse2u")
 
-[node name="PlayersSetup" type="VBoxContainer" parent="."]
+[node name="PlayersSetup" type="VBoxContainer" parent="." unique_id=256374534]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -218,39 +219,39 @@ size_flags_horizontal = 4
 theme_override_constants/separation = -160
 alignment = 1
 
-[node name="PlayerSetupLabel" type="Label" parent="PlayersSetup"]
+[node name="PlayerSetupLabel" type="Label" parent="PlayersSetup" unique_id=971383352]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Player names and colors must be unique!"
 horizontal_alignment = 1
 
-[node name="VBoxContainer" type="HBoxContainer" parent="PlayersSetup"]
+[node name="VBoxContainer" type="HBoxContainer" parent="PlayersSetup" unique_id=288526600]
 custom_minimum_size = Vector2(320, 300)
-layout_direction = 1
 layout_mode = 2
 size_flags_vertical = 6
+layout_direction = 1
 theme_override_constants/separation = -20
 alignment = 1
 
-[node name="Hbox1" type="VBoxContainer" parent="PlayersSetup/VBoxContainer"]
+[node name="Hbox1" type="VBoxContainer" parent="PlayersSetup/VBoxContainer" unique_id=736921040]
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
 alignment = 1
 
-[node name="Label" type="Label" parent="PlayersSetup/VBoxContainer/Hbox1"]
+[node name="Label" type="Label" parent="PlayersSetup/VBoxContainer/Hbox1" unique_id=1942573474]
 layout_mode = 2
 theme_override_font_sizes/font_size = 42
 text = "Player 1"
 horizontal_alignment = 1
 
-[node name="Player1" type="HBoxContainer" parent="PlayersSetup/VBoxContainer/Hbox1"]
+[node name="Player1" type="HBoxContainer" parent="PlayersSetup/VBoxContainer/Hbox1" unique_id=1536523520]
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 6
 alignment = 1
 
-[node name="Player1Name" type="LineEdit" parent="PlayersSetup/VBoxContainer/Hbox1/Player1"]
+[node name="Player1Name" type="LineEdit" parent="PlayersSetup/VBoxContainer/Hbox1/Player1" unique_id=650860126]
 custom_minimum_size = Vector2(230, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -260,26 +261,26 @@ placeholder_text = "Name"
 alignment = 1
 max_length = 16
 
-[node name="Player1ColorPicker" parent="PlayersSetup/VBoxContainer/Hbox1/Player1" instance=ExtResource("9_mnbmo")]
+[node name="Player1ColorPicker" parent="PlayersSetup/VBoxContainer/Hbox1/Player1" unique_id=670124984 instance=ExtResource("9_mnbmo")]
 layout_mode = 2
 
-[node name="Hbox2" type="VBoxContainer" parent="PlayersSetup/VBoxContainer"]
+[node name="Hbox2" type="VBoxContainer" parent="PlayersSetup/VBoxContainer" unique_id=162163598]
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
 
-[node name="Label" type="Label" parent="PlayersSetup/VBoxContainer/Hbox2"]
+[node name="Label" type="Label" parent="PlayersSetup/VBoxContainer/Hbox2" unique_id=1319399960]
 layout_mode = 2
 theme_override_font_sizes/font_size = 42
 text = "Player 2"
 horizontal_alignment = 1
 
-[node name="Player2" type="HBoxContainer" parent="PlayersSetup/VBoxContainer/Hbox2"]
+[node name="Player2" type="HBoxContainer" parent="PlayersSetup/VBoxContainer/Hbox2" unique_id=1958032139]
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 6
 
-[node name="Player2Name" type="LineEdit" parent="PlayersSetup/VBoxContainer/Hbox2/Player2"]
+[node name="Player2Name" type="LineEdit" parent="PlayersSetup/VBoxContainer/Hbox2/Player2" unique_id=938164355]
 custom_minimum_size = Vector2(230, 0)
 layout_mode = 2
 theme = ExtResource("8_08xtd")
@@ -287,27 +288,27 @@ placeholder_text = "Name"
 alignment = 1
 max_length = 16
 
-[node name="Player2ColorPicker" parent="PlayersSetup/VBoxContainer/Hbox2/Player2" instance=ExtResource("9_mnbmo")]
+[node name="Player2ColorPicker" parent="PlayersSetup/VBoxContainer/Hbox2/Player2" unique_id=2023091266 instance=ExtResource("9_mnbmo")]
 layout_mode = 2
 
-[node name="Hbox3" type="VBoxContainer" parent="PlayersSetup/VBoxContainer"]
+[node name="Hbox3" type="VBoxContainer" parent="PlayersSetup/VBoxContainer" unique_id=1812152452]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
 
-[node name="Label" type="Label" parent="PlayersSetup/VBoxContainer/Hbox3"]
+[node name="Label" type="Label" parent="PlayersSetup/VBoxContainer/Hbox3" unique_id=557647988]
 layout_mode = 2
 theme_override_font_sizes/font_size = 42
 text = "Player 3"
 horizontal_alignment = 1
 
-[node name="Player3" type="HBoxContainer" parent="PlayersSetup/VBoxContainer/Hbox3"]
+[node name="Player3" type="HBoxContainer" parent="PlayersSetup/VBoxContainer/Hbox3" unique_id=112819724]
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 6
 
-[node name="Player3Name" type="LineEdit" parent="PlayersSetup/VBoxContainer/Hbox3/Player3"]
+[node name="Player3Name" type="LineEdit" parent="PlayersSetup/VBoxContainer/Hbox3/Player3" unique_id=1593527434]
 custom_minimum_size = Vector2(230, 0)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -316,27 +317,27 @@ placeholder_text = "Name"
 alignment = 1
 max_length = 16
 
-[node name="Player3ColorPicker" parent="PlayersSetup/VBoxContainer/Hbox3/Player3" instance=ExtResource("9_mnbmo")]
+[node name="Player3ColorPicker" parent="PlayersSetup/VBoxContainer/Hbox3/Player3" unique_id=725266680 instance=ExtResource("9_mnbmo")]
 layout_mode = 2
 
-[node name="Hbox4" type="VBoxContainer" parent="PlayersSetup/VBoxContainer"]
+[node name="Hbox4" type="VBoxContainer" parent="PlayersSetup/VBoxContainer" unique_id=2092708800]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
 
-[node name="Label" type="Label" parent="PlayersSetup/VBoxContainer/Hbox4"]
+[node name="Label" type="Label" parent="PlayersSetup/VBoxContainer/Hbox4" unique_id=2015216573]
 layout_mode = 2
 theme_override_font_sizes/font_size = 42
 text = "Player 4"
 horizontal_alignment = 1
 
-[node name="Player4" type="HBoxContainer" parent="PlayersSetup/VBoxContainer/Hbox4"]
+[node name="Player4" type="HBoxContainer" parent="PlayersSetup/VBoxContainer/Hbox4" unique_id=605889260]
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 6
 
-[node name="Player4Name" type="LineEdit" parent="PlayersSetup/VBoxContainer/Hbox4/Player4"]
+[node name="Player4Name" type="LineEdit" parent="PlayersSetup/VBoxContainer/Hbox4/Player4" unique_id=1421504602]
 custom_minimum_size = Vector2(230, 0)
 layout_mode = 2
 theme = ExtResource("5_ly7pc")
@@ -344,16 +345,16 @@ placeholder_text = "Name"
 alignment = 1
 max_length = 16
 
-[node name="Player4ColorPicker" parent="PlayersSetup/VBoxContainer/Hbox4/Player4" instance=ExtResource("9_mnbmo")]
+[node name="Player4ColorPicker" parent="PlayersSetup/VBoxContainer/Hbox4/Player4" unique_id=1496912487 instance=ExtResource("9_mnbmo")]
 layout_mode = 2
 
-[node name="Buttons" type="HBoxContainer" parent="PlayersSetup"]
+[node name="Buttons" type="HBoxContainer" parent="PlayersSetup" unique_id=595561357]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 10
 theme_override_constants/separation = 30
 
-[node name="Back" type="Button" parent="PlayersSetup/Buttons"]
+[node name="Back" type="Button" parent="PlayersSetup/Buttons" unique_id=232968073]
 custom_minimum_size = Vector2(220, 80)
 layout_mode = 2
 size_flags_horizontal = 2
@@ -363,7 +364,7 @@ theme = ExtResource("8_08xtd")
 text = "Back"
 script = ExtResource("3_gse2u")
 
-[node name="Start" type="Button" parent="PlayersSetup/Buttons"]
+[node name="Start" type="Button" parent="PlayersSetup/Buttons" unique_id=822194687]
 custom_minimum_size = Vector2(220, 80)
 layout_mode = 2
 size_flags_horizontal = 10
@@ -373,13 +374,13 @@ theme = ExtResource("8_08xtd")
 text = "Start"
 script = ExtResource("3_gse2u")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1120979864]
 
-[node name="MusicPlayer" type="AudioStreamPlayer" parent="."]
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=389416749]
 process_mode = 3
 volume_db = -10.0
 
-[node name="PromptWindow" parent="." instance=ExtResource("5_hbqgk")]
+[node name="PromptWindow" parent="." unique_id=817751391 instance=ExtResource("5_hbqgk")]
 visible = false
 layout_mode = 1
 

@@ -107,6 +107,7 @@ func move_to(target_hex: Vector2, unit_layer: UnitLayer) -> bool:
 			)
 		tween.finished.connect(finished_movement.emit)
 		await tween.finished
+		fog_dispenser_scene.reveal_fog_area()
 		return true
 	return false
 		

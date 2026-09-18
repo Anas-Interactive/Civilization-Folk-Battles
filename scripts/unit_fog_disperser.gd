@@ -56,6 +56,19 @@ func set_fog_disperser_enabled(is_enabled:bool)->void:
 	fog_disperser_enabled=is_enabled
 	unit_thick_fog_disperser_area.monitoring=fog_disperser_enabled
 	unit_thin_fog_disperser.enabled=fog_disperser_enabled
+	if fog_disperser_enabled:
+		reveal_fog_area()
+
+func reveal_fog_area() -> void:
+	if fog_layer == null or unit == null or !is_instance_valid(unit):
+		return
+
+	var center_cell:Vector2i = fog_layer.local_to_map(fog_layer.to_local(unit.global_position))
+	for x in range(-radius, radius + 1):
+		for y in range(-radius, radius + 1):
+			if Vector2(x, y).length() <= radius:
+				fog_layer.erase_cell(center_cell + Vector2i(x, y))
 
 func _on_area_2d_body_shape_entered(body_rid: RID, _body: Node2D, _body_shape_index: int, _local_shape_index: int) -> void:
-	fog_layer.erase_cell(fog_layer.get_coords_for_body_rid(body_rid))
+	if fog_layer != null:
+		fog_layer.erase_cell(fog_layer.get_coords_for_body_rid(body_rid))
