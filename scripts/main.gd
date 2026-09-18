@@ -99,11 +99,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			print("clicked tile: " + str(pos_clicked) + " " + tile + ", resource: " + resource + ", fog: "+ fog)
 			
 			if adding_city and event.is_double_tap():
-				var cities_coords = city_layer.get_coords_around_cities()
-				if (pos_clicked.x >= 0 and pos_clicked.x <= map_layer.width 
-				and pos_clicked.y >= 0 and pos_clicked.y <= map_layer.height 
-				and tile != "ocean" and resource == "empty" and fog == "empty"
-				and !cities_coords.has(pos_clicked)):
+				if (pos_clicked.x >= 0 and pos_clicked.x < map_layer.width
+				and pos_clicked.y >= 0 and pos_clicked.y < map_layer.height
+				and tile != "ocean" and fog == "empty"
+				and city_layer.get_city_at_position(map_layer.map_to_local(pos_clicked)) == null):
 						build_city(pos_clicked)
 				else:
 					# Display info about incorrect city placment and wait for some time before reverting to old message

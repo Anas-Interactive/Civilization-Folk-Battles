@@ -31,9 +31,6 @@ var selected_unit:BaseUnit
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	if unitlayer.get_unit_at_position(unitlayer.pos_clicked + Vector2i(1,-1))!=null:
-		recruit_button.disabled=true
-		can_recruit=false
 	unit_manager.city=city
 	recruit_button.disabled=true
 	get_tree().paused=true
@@ -85,10 +82,10 @@ func _on_building_list_empty_clicked(_at_position: Vector2, _mouse_button_index:
 
 #check building mode, show destroy prompt or build building
 func _on_button_build_pressed() -> void:
-	unit_manager.recruit_unit(selected_unit)
-	city.update_city_info()
-	get_tree().paused=false
-	queue_free()
+	if unit_manager.recruit_unit(selected_unit):
+		city.update_city_info()
+		get_tree().paused=false
+		queue_free()
 		
 
 # cancel destroying building

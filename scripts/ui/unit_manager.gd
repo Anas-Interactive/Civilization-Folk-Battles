@@ -38,32 +38,38 @@ func can_player_recruit_unit(unt:BaseUnit) -> bool:
 		return true
 	return false
 
-func recruit_unit(unt:BaseUnit):
-	var target_position = unitlayer.pos_clicked + Vector2i(1,-1)
+func recruit_unit(unt:BaseUnit) -> bool:
+	var origin := unitlayer.local_to_map(unitlayer.to_local(city.position))
+	var spawn_offsets: Array[Vector2i] = [
+		Vector2i(1, -1), Vector2i(-1, 1), Vector2i(1, 0),
+		Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)
+	]
+	var target_position: Vector2i
+	var found_spawn_position := false
+	for offset: Vector2i in spawn_offsets:
+		var candidate: Vector2i = origin + offset
+		if unitlayer.is_cell_free(candidate) and unitlayer.is_cell_not_city(candidate):
+			target_position = candidate
+			found_spawn_position = true
+			break
+	if not found_spawn_position:
+		return false
+
 	unitlayer.pos_clicked = target_position
-	if unitlayer.is_cell_free(unitlayer.pos_clicked):
-		if(unt.unit_name == "Archer"):
-			unitlayer.spawn_archer()
-		elif(unt.unit_name == "Arch Mage"):
-			unitlayer.spawn_archmage()
-		elif(unt.unit_name == "Cavalry"):
-			unitlayer.spawn_cavalry()
-		elif(unt.unit_name == "Crossbowman"):
-			unitlayer.spawn_crossbowman()
-		elif(unt.unit_name == "Halberdman"):
-			unitlayer.spawn_halberdman()
-		elif(unt.unit_name == "Mage"):
-			unitlayer.spawn_mage()
-		elif(unt.unit_name == "Scout"):
-			unitlayer.spawn_scout()
-		elif(unt.unit_name == "Shieldman"):
-			unitlayer.spawn_shieldman()
-		elif(unt.unit_name == "Spearman"):
-			unitlayer.spawn_spearman()
-		elif(unt.unit_name == "Warrior"):
-			unitlayer.spawn_warrior()
+	match unt.unit_name:
+		"Archer": unitlayer.spawn_archer()
+		"Arch Mage": unitlayer.spawn_archmage()
+		"Cavalry": unitlayer.spawn_cavalry()
+		"Crossbowman": unitlayer.spawn_crossbowman()
+		"Halberdman": unitlayer.spawn_halberdman()
+		"Mage": unitlayer.spawn_mage()
+		"Scout": unitlayer.spawn_scout()
+		"Shieldman": unitlayer.spawn_shieldman()
+		"Spearman": unitlayer.spawn_spearman()
+		"Warrior": unitlayer.spawn_warrior()
 	expenses(unt)
-	unitlayer.pos_clicked = target_position - Vector2i(1,-1)
+	unitlayer.pos_clicked = origin
+	return true
 
 func expenses(unt:BaseUnit):
 	var cost:Dictionary = get_unit_cost(unt)
