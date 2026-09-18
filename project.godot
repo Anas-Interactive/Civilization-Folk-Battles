@@ -14,15 +14,16 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-config/name="Civ2025"
+config/name="Civilization"
 config/description="Mobile strategy game for Android."
 config/version="0.4"
+config/tags=PackedStringArray("computer", "mobile", "simulation", "turn_based")
 run/main_scene="res://scenes/ui/loading_screen.tscn"
 config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "Mobile")
 boot_splash/bg_color=Color(0.85098, 0.717647, 0.466667, 1)
 boot_splash/use_filter=false
-boot_splash/image="res://img/logo/logo.png"
+boot_splash/image="uid://buvssps06pkgc"
 config/icon="res://img/logo/logo.png"
 
 [audio]

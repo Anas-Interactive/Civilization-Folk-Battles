@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dk3p53phoxypa" path="res://scripts/loading_screen.gd" id="1_mwgug"]
 [ext_resource type="Theme" uid="uid://xtw2il5ua0g5" path="res://resources/themes/panel_theme.tres" id="1_t3tb5"]
-[ext_resource type="Texture2D" uid="uid://bpqq18lm7uevx" path="res://img/fantasy-7555146_1920.jpg" id="2_h4o05"]
+[ext_resource type="Texture2D" uid="uid://svornuiaetpm" path="res://civloading screen.png" id="3_5fj0j"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j7s20"]
 bg_color = Color(0.701961, 0.701961, 0.552941, 1)
@@ -24,7 +24,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_h4o05")
+texture = ExtResource("3_5fj0j")
 expand_mode = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1500331029]
