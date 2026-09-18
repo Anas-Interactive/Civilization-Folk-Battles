@@ -48,6 +48,7 @@ var selectedSeed : String
 var LOADING_SCREEN = "res://scenes/ui/loading_screen.tscn"
 
 var adding_city = false
+const ADMIN_PASSWORD := "ajjj3331kkkwqwpp"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -334,3 +335,18 @@ func _on_players_manager_current_player_energy_changed(energy: int, max_energy: 
 
 func _on_ui_layer_exit_to_menu() -> void:
 	exit_to_menu()
+
+func _on_ui_layer_admin_mode_requested(password: String) -> void:
+	var enabled := password == ADMIN_PASSWORD
+	if enabled:
+		players_manager.current_player.enable_admin_mode()
+		_setup_admin_resources()
+	$UILayer/SettingsMenu.show_admin_mode_result(enabled)
+
+func _setup_admin_resources() -> void:
+	var player: Player = players_manager.current_player
+	user_interface.update_resources("gold", str(player.gold))
+	user_interface.update_resources("wood", str(player.wood))
+	user_interface.update_resources("stone", str(player.stone))
+	user_interface.update_resources("steel", str(player.steel))
+	user_interface.update_resources("food", str(player.food))

@@ -1,6 +1,8 @@
 extends Node
 class_name Player
 
+const ADMIN_RESOURCE_AMOUNT := 999999
+
 signal resource_value_changed(resource: String, value: int)
 signal energy_value_changed(energy: int, max_energy: int)
 
@@ -11,6 +13,7 @@ signal energy_value_changed(energy: int, max_energy: int)
 @export var player_name:String = "Player"
 ## Player's flag color
 @export_color_no_alpha var flag_color:Color
+var admin_mode := false
 
 @export_category("Resources")
 ## Starting number of gold units
@@ -18,6 +21,8 @@ signal energy_value_changed(energy: int, max_energy: int)
 	get:
 		return gold
 	set(value):
+		if admin_mode:
+			value = ADMIN_RESOURCE_AMOUNT
 		gold = value
 		resource_value_changed.emit("gold", value)
 		
@@ -26,6 +31,8 @@ signal energy_value_changed(energy: int, max_energy: int)
 	get:
 		return wood
 	set(value):
+		if admin_mode:
+			value = ADMIN_RESOURCE_AMOUNT
 		wood = value
 		resource_value_changed.emit("wood", value)
 		
@@ -34,6 +41,8 @@ signal energy_value_changed(energy: int, max_energy: int)
 	get:
 		return stone
 	set(value):
+		if admin_mode:
+			value = ADMIN_RESOURCE_AMOUNT
 		stone = value
 		resource_value_changed.emit("stone", value)
 		
@@ -42,6 +51,8 @@ signal energy_value_changed(energy: int, max_energy: int)
 	get:
 		return steel
 	set(value):
+		if admin_mode:
+			value = ADMIN_RESOURCE_AMOUNT
 		steel = value
 		resource_value_changed.emit("steel", value)
 		
@@ -50,6 +61,8 @@ signal energy_value_changed(energy: int, max_energy: int)
 	get:
 		return food
 	set(value):
+		if admin_mode:
+			value = ADMIN_RESOURCE_AMOUNT
 		food = value
 		resource_value_changed.emit("food", value)
 ## Energy determines how much a player can do durign their turn
@@ -67,3 +80,11 @@ signal energy_value_changed(energy: int, max_energy: int)
 		energy_value_changed.emit(energy, max_energy)
 ## Fog of war uncovered cells
 @export var uncovered_cells:Array[Vector2i]
+
+func enable_admin_mode() -> void:
+	admin_mode = true
+	gold = ADMIN_RESOURCE_AMOUNT
+	wood = ADMIN_RESOURCE_AMOUNT
+	stone = ADMIN_RESOURCE_AMOUNT
+	steel = ADMIN_RESOURCE_AMOUNT
+	food = ADMIN_RESOURCE_AMOUNT

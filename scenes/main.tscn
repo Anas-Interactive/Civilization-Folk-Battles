@@ -217,6 +217,7 @@ volume_db = -15.0
 [connection signal="open_settings" from="UILayer/UserInterface" to="." method="_on_user_interface_open_settings"]
 [connection signal="open_settings" from="UILayer/UserInterface" to="UILayer" method="_on_user_interface_open_settings"]
 [connection signal="exit_settings" from="UILayer/SettingsMenu" to="UILayer" method="_on_settings_menu_exit_settings"]
+[connection signal="admin_mode_requested" from="UILayer/SettingsMenu" to="." method="_on_ui_layer_admin_mode_requested"]
 [connection signal="exit_to_menu" from="UILayer/SettingsMenu" to="UILayer" method="_on_settings_menu_exit_to_menu"]
 [connection signal="load_game" from="UILayer/SettingsMenu" to="UILayer" method="_on_settings_menu_load_game"]
 [connection signal="master_volume_changed" from="UILayer/SettingsMenu" to="UILayer" method="_on_settings_menu_master_volume_changed"]

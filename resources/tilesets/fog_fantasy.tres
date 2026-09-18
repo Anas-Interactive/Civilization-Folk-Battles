@@ -1,4 +1,4 @@
-[gd_resource type="TileSet" load_steps=3 format=3 uid="uid://dlrsww81p5lub"]
+[gd_resource type="TileSet" format=3 uid="uid://dlrsww81p5lub"]
 
 [ext_resource type="Texture2D" uid="uid://cd7vkqid1htls" path="res://img/fog_fantasy.png" id="1_cm8jn"]
 

@@ -48,9 +48,7 @@ func _ready() -> void:
 	texture_rect.visible = true
 	v_box_container.visible = true
 	prompt.visible = false
-	music_player.set("spatial", false)
-	music_player.stream = main_menu_music
-	music_player.play()
+
 
 
 func _on_new_game_pressed() -> void:

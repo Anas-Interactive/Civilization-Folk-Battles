@@ -64,9 +64,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -408.5
-offset_top = -227.0
+offset_top = -300.0
 offset_right = 408.5
-offset_bottom = 227.0
+offset_bottom = 300.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 3
@@ -78,6 +78,7 @@ layout_mode = 2
 theme_override_constants/separation = 15
 
 [node name="SaveGameButton" type="Button" parent="Center/PanelContainer/Content" unique_id=67729561]
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
@@ -90,6 +91,25 @@ layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
 text = "Load game"
+icon_alignment = 1
+script = ExtResource("4_7xoeo")
+
+[node name="AdminPassword" type="LineEdit" parent="Center/PanelContainer/Content"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 2
+mouse_filter = 0
+editable = true
+placeholder_text = "Admin password"
+secret = true
+alignment = 1
+
+[node name="AdminModeButton" type="Button" parent="Center/PanelContainer/Content"]
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+text = "Enable admin mode"
 icon_alignment = 1
 script = ExtResource("4_7xoeo")
 
@@ -211,6 +231,8 @@ layout_mode = 1
 
 [connection signal="pressed" from="Center/PanelContainer/Content/SaveGameButton" to="." method="_on_save_game_button_pressed"]
 [connection signal="pressed" from="Center/PanelContainer/Content/LoadGameButton" to="." method="_on_load_game_button_pressed"]
+[connection signal="pressed" from="Center/PanelContainer/Content/AdminModeButton" to="." method="_on_admin_mode_button_pressed"]
+[connection signal="text_submitted" from="Center/PanelContainer/Content/AdminPassword" to="." method="_on_admin_mode_button_pressed"]
 [connection signal="value_changed" from="Center/PanelContainer/Content/VolumeContainer/MasterVolume/MasterVolumeSlider" to="." method="_on_master_volume_slider_value_changed"]
 [connection signal="value_changed" from="Center/PanelContainer/Content/VolumeContainer/SFXVolume/SFXVolumeSlider" to="." method="_on_sfx_volume_slider_value_changed"]
 [connection signal="pressed" from="Center/PanelContainer/Content/MainMenuButton" to="." method="_on_main_menu_button_pressed"]

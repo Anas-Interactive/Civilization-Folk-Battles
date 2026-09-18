@@ -1,4 +1,4 @@
-[gd_resource type="TileSet" load_steps=3 format=3 uid="uid://o4nwph64r4uk"]
+[gd_resource type="TileSet" format=3 uid="uid://o4nwph64r4uk"]
 
 [ext_resource type="PackedScene" uid="uid://dkifdgmgejgib" path="res://scenes/city.tscn" id="1_7c8da"]
 

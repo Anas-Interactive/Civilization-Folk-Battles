@@ -10,12 +10,14 @@ var prompt_type = null
 @onready var center = $Center
 @onready var prompt = $Prompt
 @onready var settings_menu: Control = $"."
+@onready var admin_password: LineEdit = $Center/PanelContainer/Content/AdminPassword
 
 signal exit_settings
 signal save_game
 signal load_game
 signal exit_to_menu
 signal open_tutorial
+signal admin_mode_requested(password: String)
 signal master_volume_changed(volume:float)
 signal sfx_volume_changed(volume:float)
 
@@ -52,6 +54,15 @@ func _on_load_game_button_pressed() -> void:
 func _on_tutorial_button_pressed() -> void:
 	center.visible = false
 	open_tutorial.emit()
+
+func _on_admin_mode_button_pressed(_submitted_text: String = "") -> void:
+	if _submitted_text != "":
+		admin_password.text = _submitted_text
+	admin_mode_requested.emit(admin_password.text)
+	admin_password.clear()
+
+func show_admin_mode_result(is_enabled: bool) -> void:
+	admin_password.placeholder_text = "Admin mode enabled" if is_enabled else "Incorrect password"
 
 func _on_main_menu_button_pressed() -> void:
 	prompt.setPrompt("Do you want to exit to main menu?\nAll unsaved progress will be lost.")
