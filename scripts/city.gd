@@ -104,6 +104,9 @@ func capture(new_owner: Player) -> void:
 	city_health = max(1, int(max_city_health * 0.5))
 	flag.modulate = new_owner.flag_color
 	owner_changed.emit(self)
+	var user_interface = get_tree().get_first_node_in_group("user_interface")
+	if user_interface != null:
+		user_interface.update_action_info(city_name + " captured! Production is now yours.", Color(0.45, 1.0, 0.55), 3)
 
 #collect resources produced by the city
 #and give them to the city owner
@@ -197,6 +200,7 @@ func _on_touch_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: 
 		#Nadanie nazwy menu - nazwa miasta
 		#Oraz dodanie informacji o tym mieście do menu
 		city_menu.menuName(city_name)
+		recalculate_resource_production()
 		update_city_info()
 		city_menu.windowPopup()
 		if city_level == 2:

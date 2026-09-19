@@ -123,6 +123,7 @@ func build_city(pos: Vector2i) -> void:
 	map.process_mode = Node.PROCESS_MODE_INHERIT
 	ui_layer.remove_child(prompt_window)
 	prompt_window.queue_free()
+	user_interface.hide_action_info()
 	user_interface.switch_ui_visibility()
 	
 func setup_current_player() -> void:
@@ -225,7 +226,12 @@ func switch_turns() -> void:
 	setup_current_player()
 	transition.fade_to_normal()
 	await transition.transition_finished
-			
+	user_interface.update_action_info(
+		"Income collected",
+		Color(0.85, 0.78, 0.45),
+		1
+	)
+
 func play_next_track():
 	if soundtrack_list.size() > 0:
 		var random_track = soundtrack_list[randi() % soundtrack_list.size()]

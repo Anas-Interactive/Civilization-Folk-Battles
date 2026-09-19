@@ -64,9 +64,12 @@ func update_action_info(action_text: String, color: Color = Color.WHITE, time: i
 	var old_color = action_info_label.modulate
 	action_info_label.text = str("        ", action_text, "        ")
 	action_info_label.modulate = color
+	action_info.visible = true
 	await get_tree().create_timer(time).timeout
 	action_info_label.text = old_text
 	action_info_label.modulate = old_color
+	if old_text == "":
+		action_info.visible = false
 
 ## Turns off ui visibility except for action info
 func switch_ui_visibility():

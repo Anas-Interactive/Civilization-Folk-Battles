@@ -122,7 +122,7 @@ texture = ExtResource("2_t6oqj")
 process_mode = 3
 script = ExtResource("3_l7sjw")
 
-[node name="UserInterface" parent="UILayer" instance=ExtResource("11_d6vjx")]
+[node name="UserInterface" parent="UILayer" instance=ExtResource("11_d6vjx") groups=["user_interface"]]
 process_mode = 3
 visible = false
 mouse_filter = 1
