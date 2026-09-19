@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bebutuhclaa82"]
 
 [ext_resource type="Script" uid="uid://drqcuruw42ro" path="res://scripts/main_menu.gd" id="1_s5nxq"]
-[ext_resource type="Texture2D" uid="uid://bic04834wbpjw" path="res://Editbg.png" id="3_8g5eo"]
+[ext_resource type="Texture2D" path="res://img/logo/launcher_main.png" id="3_8g5eo"]
 [ext_resource type="Script" uid="uid://dbwx1lkr0b8dj" path="res://scripts/ui_elements/sound_button.gd" id="3_gse2u"]
 [ext_resource type="Texture2D" uid="uid://4c4i3gp3pxlh" path="res://img/logo/launcher_foreground.png" id="4_8g5eo"]
 [ext_resource type="Theme" uid="uid://xtw2il5ua0g5" path="res://resources/themes/panel_theme.tres" id="4_qsocg"]
@@ -33,6 +33,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_8g5eo")
+expand_mode = 5
+stretch_mode = 6
+texture_filter = 1
 
 [node name="logo" type="TextureRect" parent="TextureRect" unique_id=99592243]
 visible = false
