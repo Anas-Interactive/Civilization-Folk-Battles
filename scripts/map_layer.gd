@@ -70,7 +70,7 @@ func generate_decorations(resource_layer: ResourceLayer) -> void:
 
 			var decoration_name: String = choose_decoration(terrain)
 			if decoration_name != "":
-				add_decoration(cell, DECORATION_TEXTURES[decoration_name] as Texture2D)
+				add_decoration(cell, DECORATION_TEXTURES[decoration_name] as Texture2D, decoration_name)
 
 func choose_decoration(terrain: String) -> String:
 	var roll := decoration_rng.randf()
@@ -103,9 +103,10 @@ func choose_decoration(terrain: String) -> String:
 			return "village"
 	return ""
 
-func add_decoration(cell: Vector2i, texture: Texture2D) -> void:
+func add_decoration(cell: Vector2i, texture: Texture2D, decoration_type: String) -> void:
 	var decoration := Sprite2D.new()
 	decoration.name = "MapDecoration"
+	decoration.set_meta("decoration_type", decoration_type)
 	decoration.texture = texture
 	decoration.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	decoration.scale = Vector2(0.5, 0.5)

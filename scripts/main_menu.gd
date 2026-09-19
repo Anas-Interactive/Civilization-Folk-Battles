@@ -34,7 +34,7 @@ var main_menu_music = preload("res://audio/main_menu/3. Frostfire.ogg")
 var MAIN = load("res://scenes/main.tscn")
 var save_path = FilePaths.save_path
 
-enum Prompt_Type {NEW_GAME, LOAD_GAME}
+enum Prompt_Type {NEW_GAME_INFO, NEW_GAME, LOAD_GAME}
 var prompt_type = null
 var load_scene = "res://scenes/ui/loading_screen.tscn"
 var player_names = []
@@ -110,8 +110,32 @@ func check_validation_of_players():
 		start.disabled = false
 
 func _on_start_pressed() -> void:
-	prompt.setPrompt("Do you want to start a new game?")
-	prompt_type = Prompt_Type.NEW_GAME
+	prompt.setPrompt(
+		"PLAYER GUIDE\n\n" +
+		"THE GOAL\n" +
+		"Build a strong civilization, expand across the map, and defeat your opponents by capturing or destroying their cities.\n\n" +
+		"YOUR TURN\n" +
+		"Explore the map with your units, spend energy on actions, manage your resources, and press End Turn when you are finished. Other players then take their turns.\n\n" +
+		"CITIES AND LOCATION\n" +
+		"Build cities on revealed land. A city collects income every turn from its biome, nearby resource deposits, and useful decorations within its radius. Good locations are more valuable than random locations.\n\n" +
+		"BIOMES\n" +
+		"Grass: excellent food and good wood.\n" +
+		"Desert: low food and wood, but better stone and gold.\n" +
+		"Mountain: excellent stone and steel, but low food and wood.\n" +
+		"Snow: good stone and steel, but low food and wood.\n" +
+		"Ocean: cannot hold cities, but nearby fish can support coastal cities.\n\n" +
+		"RESOURCES\n" +
+		"Nearby forests, wheat, fish, stone, ore, and animals increase the matching city economy. Villages provide gold. Farms, animal huts, and orchards provide food; orchards also provide wood. Production never falls below 1.\n\n" +
+		"BUILDINGS\n" +
+		"Open a city and choose Build to construct buildings. Buildings cost resources, remain inside that city, and can produce extra gold, food, wood, stone, or steel every turn. Choose buildings that strengthen the city’s biome and its role in your economy.\n\n" +
+		"UNITS AND COMBAT\n" +
+		"Recruit soldiers from your cities, move them through the highlighted tiles, and attack enemy units or cities. Capturing an enemy city gives you its territory and production.\n\n" +
+		"FOG AND EXPLORATION\n" +
+		"Unexplored areas are hidden. Cities and moving units reveal the map around them, so explore before choosing your next city location.\n\n" +
+		"TIP: Plan cities around several nearby advantages instead of placing them wherever you first arrive.",
+		true
+	)
+	prompt_type = Prompt_Type.NEW_GAME_INFO
 	v_box_container.visible = false
 	texture_rect.visible = false
 	new_game_settings.visible = false
@@ -166,6 +190,10 @@ func _on_exit_pressed() -> void:
 	get_tree().quit(0)
 
 func _on_prompt_window_no() -> void:
+	if prompt_type == Prompt_Type.NEW_GAME_INFO:
+		prompt.setPrompt("Do you want to start a new game?")
+		prompt_type = Prompt_Type.NEW_GAME
+		return
 	texture_rect.visible = true
 	v_box_container.visible = true
 	prompt.visible = false

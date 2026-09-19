@@ -64,6 +64,7 @@ var default_city_names = ["Gliwice", "Katowice", "Tychy", "Częstochowa", "Zabrz
 @export_storage var city_coords: Vector2i
 @export_storage var buildings: Array[BuildingBaseClass]=[]
 var resource_layer:ResourceLayer
+var map_layer:MapLayer
 var city_info_arr: Array
  
 # Called when the node enters the scene tree for the first time.
@@ -72,6 +73,7 @@ func _ready() -> void:
 		printerr(name+": Resource layer not found")
 	else:
 		resource_layer=get_tree().get_first_node_in_group("resource_layer")
+	map_layer = get_tree().get_first_node_in_group("map_layer") as MapLayer
 	
 	resource_scan_area_shape.radius=city_radius*MapInfo.CELL_SIZE
 
@@ -124,12 +126,19 @@ func collect_building_boons()->void:
 		building.grant_boon(self)
 
 func recalculate_resource_production() -> void:
-	if resource_layer == null:
+	if resource_layer == null or map_layer == null:
 		return
 	food_production = 1
 	wood_production = 1
 	stone_production = 1
 	steel_production = 1
+	var terrain := str(map_layer.terrain_dict.find_key(map_layer.get_cell_atlas_coords(city_coords)))
+	var biome_modifier := get_biome_production_modifier(terrain)
+	food_production += biome_modifier["food"]
+	wood_production += biome_modifier["wood"]
+	stone_production += biome_modifier["stone"]
+	steel_production += biome_modifier["steel"]
+	gold_production = 1 + biome_modifier["gold"]
 	for x in range(-city_radius, city_radius + 1):
 		for y in range(-city_radius, city_radius + 1):
 			if Vector2(x, y).length() > city_radius:
@@ -147,6 +156,51 @@ func recalculate_resource_production() -> void:
 					stone_production += 1
 				"steel":
 					steel_production += 1
+	apply_decoration_bonuses()
+	food_production = max(food_production, 1)
+	wood_production = max(wood_production, 1)
+	stone_production = max(stone_production, 1)
+	steel_production = max(steel_production, 1)
+	gold_production = max(gold_production, 1)
+
+func get_biome_production_modifier(terrain: String) -> Dictionary:
+	match terrain:
+		"grass":
+			return {"gold": 0, "food": 2, "wood": 1, "stone": 0, "steel": 0}
+		"desert":
+			return {"gold": 1, "food": -1, "wood": -1, "stone": 1, "steel": 0}
+		"mountain":
+			return {"gold": 0, "food": -1, "wood": -1, "stone": 2, "steel": 1}
+		"snow":
+			return {"gold": 0, "food": -1, "wood": -1, "stone": 1, "steel": 1}
+		_:
+			return {"gold": 0, "food": 0, "wood": 0, "stone": 0, "steel": 0}
+
+func apply_decoration_bonuses() -> void:
+	if map_layer == null:
+		return
+	var animal_count := 0
+	var village_count := 0
+	var food_decoration_count := 0
+	var orchard_count := 0
+	for decoration in map_layer.get_children():
+		if decoration.name != "MapDecoration" or not decoration.has_meta("decoration_type"):
+			continue
+		var decoration_cell: Vector2i = map_layer.local_to_map(decoration.position)
+		if Vector2(decoration_cell - city_coords).length() > city_radius:
+			continue
+		match str(decoration.get_meta("decoration_type")):
+			"cow", "pig", "sheep":
+				animal_count += 1
+			"village":
+				village_count += 1
+			"animal_hut", "farm_growing", "farm_ready", "farm_harvested":
+				food_decoration_count += 1
+			"orchard":
+				orchard_count += 1
+	food_production += animal_count + food_decoration_count + orchard_count
+	wood_production += orchard_count
+	gold_production += village_count
 
 func set_city_owner(new_city_owner:Player):
 	city_owner=new_city_owner
@@ -182,6 +236,7 @@ func update_city_info() -> void:
 	
 	city_info_arr = [
 		"City radius: "+str(city_radius), 
+		"Biome: "+get_city_terrain_name(),
 		"HP: "+str(city_health), 
 		"Gold production: "+str(gold_production + buildings_gold_production), 
 		"Food production: "+str(food_production + buildings_food_production), 
@@ -193,6 +248,11 @@ func update_city_info() -> void:
 	for property in city_info_arr:
 		city_menu.editTextOfButton(i, str(city_info_arr[i]))
 		i+=1	
+
+func get_city_terrain_name() -> String:
+	if map_layer == null:
+		return "Unknown"
+	return str(map_layer.terrain_dict.find_key(map_layer.get_cell_atlas_coords(city_coords))).capitalize()
 
 func _on_touch_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:		
 	var current_player: Player = get_tree().get_first_node_in_group("players").current_player

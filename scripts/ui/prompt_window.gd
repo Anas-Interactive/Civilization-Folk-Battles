@@ -6,7 +6,8 @@ enum Result {Yes, No}
 @export_group("Prompt")
 @export var text := "Prompt text"
 
-@onready var prompt_content = $Center/PanelContainer/Content/PromptText
+@onready var prompt_content = $Center/PanelContainer/Content/PromptScroll/PromptText
+@onready var prompt_scroll: ScrollContainer = $Center/PanelContainer/Content/PromptScroll
 @onready var yes_button = $Center/PanelContainer/Content/Buttons/YesButton
 @onready var no_button = $Center/PanelContainer/Content/Buttons/NoButton
 
@@ -23,11 +24,14 @@ func _ready() -> void:
 func setPrompt(content: String, infoPrompt=false) -> void:
 	if (infoPrompt):
 		yes_button.visible = false
+		no_button.visible = true
 		no_button.text = "OK"
 	else:
 		yes_button.visible = true
+		no_button.visible = true
 		no_button.text = "No"
 	prompt_content.text = content
+	prompt_scroll.scroll_vertical = 0
 
 func _on_yes_button_pressed() -> void:
 	yes.emit()
