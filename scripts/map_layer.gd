@@ -15,8 +15,6 @@ const DECORATION_TEXTURES: Dictionary = {
 	"farm_ready": preload("res://img/essentials-4xgames-tileset/tile-farm-ready.png"),
 	"farm_harvested": preload("res://img/essentials-4xgames-tileset/tile-farm-harvested.png"),
 	"orchard": preload("res://img/essentials-4xgames-tileset/tile-orchard.png"),
-	"forest": preload("res://img/essentials-4xgames-tileset/tile-forest.png"),
-	"pineforest": preload("res://img/essentials-4xgames-tileset/tile-pineforest.png"),
 	"snow_mountain": preload("res://img/essentials-4xgames-tileset/snow-mountain.png"),
 	"fish": preload("res://img/essentials-4xgames-tileset/tile-fish.png"),
 	"fisherman_boat": preload("res://img/essentials-4xgames-tileset/tile-fisherman-boat.png"),
@@ -60,9 +58,14 @@ func generate_decorations(resource_layer: ResourceLayer) -> void:
 	for x in width:
 		for y in height:
 			var cell := Vector2i(x, y)
+			var tile_data: TileData = get_cell_tile_data(cell)
+			if tile_data == null:
+				continue
 			var terrain: String = str(terrain_dict.find_key(get_cell_atlas_coords(cell)))
 			var resource: String = str(resource_layer.resource_dict.find_key(resource_layer.get_cell_atlas_coords(cell)))
 			if resource != "empty":
+				continue
+			if terrain != "grass" and terrain != "snow" and terrain != "ocean" and terrain != "desert":
 				continue
 
 			var decoration_name: String = choose_decoration(terrain)
@@ -93,14 +96,11 @@ func choose_decoration(terrain: String) -> String:
 			return "farm_harvested"
 		if roll < 0.165:
 			return "orchard"
-		if roll < 0.175:
-			return "village"
-		if roll < 0.225:
-			return "forest"
 	elif terrain == "snow" and roll < 0.16:
 		return "snow_mountain"
-	elif terrain == "desert" and roll < 0.025:
-		return "animal_hut"
+	elif terrain == "desert":
+		if roll < 0.025:
+			return "village"
 	return ""
 
 func add_decoration(cell: Vector2i, texture: Texture2D) -> void:

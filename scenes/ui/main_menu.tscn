@@ -58,16 +58,17 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -144.5
-offset_top = -365.0
-offset_right = 144.5
-offset_bottom = -54.0
+offset_left = -130.0
+offset_top = -265.0
+offset_right = 130.0
+offset_bottom = -35.0
 grow_horizontal = 2
 grow_vertical = 0
 size_flags_horizontal = 4
 theme = ExtResource("4_qsocg")
 
 [node name="NewGame" type="Button" parent="VBoxContainer" unique_id=1836570985]
+custom_minimum_size = Vector2(260, 50)
 layout_mode = 2
 size_flags_vertical = 0
 focus_mode = 0
@@ -75,6 +76,7 @@ text = "New Game"
 script = ExtResource("3_gse2u")
 
 [node name="LoadGame" type="Button" parent="VBoxContainer" unique_id=1042875125]
+custom_minimum_size = Vector2(260, 50)
 layout_mode = 2
 size_flags_vertical = 10
 focus_mode = 0
@@ -82,6 +84,7 @@ text = "Load Game"
 script = ExtResource("3_gse2u")
 
 [node name="Credits" type="Button" parent="VBoxContainer" unique_id=299560996]
+custom_minimum_size = Vector2(260, 50)
 layout_mode = 2
 size_flags_vertical = 10
 focus_mode = 0
@@ -89,6 +92,7 @@ text = "Credits"
 script = ExtResource("3_gse2u")
 
 [node name="Exit" type="Button" parent="VBoxContainer" unique_id=458404078]
+custom_minimum_size = Vector2(260, 50)
 layout_mode = 2
 size_flags_vertical = 10
 focus_mode = 0

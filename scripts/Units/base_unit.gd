@@ -107,13 +107,13 @@ func move_to(target_hex: Vector2, unit_layer: UnitLayer) -> bool:
 			)
 		tween.finished.connect(finished_movement.emit)
 		await tween.finished
+		unit_coords = target_hex
 		fog_dispenser_scene.reveal_fog_area()
 		return true
 	return false
 		
 func takeDamage(damage: int):
-	
-	var damageTaken = max(damage - defense,0)
+	var damageTaken = max(damage - defense, 1)
 	health -= damageTaken
 	
 		

@@ -78,7 +78,7 @@ layout_mode = 2
 theme_override_constants/separation = 8
 
 [node name="LoadGameButton" type="Button" parent="Center/PanelContainer/Content" unique_id=1018477307]
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(280, 48)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
@@ -98,7 +98,7 @@ secret = true
 alignment = 1
 
 [node name="AdminModeButton" type="Button" parent="Center/PanelContainer/Content"]
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(280, 48)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
@@ -165,7 +165,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="MainMenuButton" type="Button" parent="Center/PanelContainer/Content" unique_id=1821356570]
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(280, 48)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
@@ -220,7 +220,7 @@ script = ExtResource("4_7xoeo")
 press_sound = ExtResource("8_uh88h")
 
 [node name="SaveGameButton" type="Button" parent="Center/PanelContainer/Content" unique_id=67729561]
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(280, 48)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0

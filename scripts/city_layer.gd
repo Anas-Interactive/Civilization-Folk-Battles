@@ -98,6 +98,7 @@ func switch_city_fog(currentPlayer: Player) -> void:
 func get_resources_from_cities(currentPlayer: Player) -> void:
 	for city in cities:
 		if city.city_owner == currentPlayer:
+			city.recalculate_resource_production()
 			city.collect_resources()
 			city.collect_building_boons()
 

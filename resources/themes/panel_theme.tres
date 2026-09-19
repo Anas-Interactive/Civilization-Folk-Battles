@@ -6,24 +6,24 @@
 [ext_resource type="Texture2D" uid="uid://udiu46gf6s1g" path="res://img/ui/GrabberIcon.png" id="2_l1ilq"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ddfuj"]
-content_margin_left = 50.0
+content_margin_left = 18.0
 content_margin_top = 10.0
-content_margin_right = 50.0
+content_margin_right = 18.0
 content_margin_bottom = 10.0
 texture = ExtResource("1_iqhv4")
 modulate_color = Color(0.517185, 0.517184, 0.517184, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4wodg"]
-content_margin_left = 50.0
+content_margin_left = 18.0
 content_margin_top = 10.0
-content_margin_right = 50.0
+content_margin_right = 18.0
 content_margin_bottom = 10.0
 texture = ExtResource("1_iqhv4")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oosv5"]
-content_margin_left = 50.0
+content_margin_left = 18.0
 content_margin_top = 10.0
-content_margin_right = 50.0
+content_margin_right = 18.0
 content_margin_bottom = 10.0
 texture = ExtResource("1_iqhv4")
 modulate_color = Color(0.701961, 0.701961, 0.552941, 1)

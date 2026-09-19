@@ -84,6 +84,7 @@ func _ready() -> void:
 	
 	health_bar.max_value=max_city_health
 	health_bar.value = city_health
+	call_deferred("recalculate_resource_production")
 
 func take_damage(dmg_points:int)->void:
 	city_health-=dmg_points
@@ -109,6 +110,31 @@ func collect_building_boons()->void:
 	for building in buildings:
 		building.grant_boon(self)
 
+func recalculate_resource_production() -> void:
+	if resource_layer == null:
+		return
+	food_production = 1
+	wood_production = 1
+	stone_production = 1
+	steel_production = 1
+	for x in range(-city_radius, city_radius + 1):
+		for y in range(-city_radius, city_radius + 1):
+			if Vector2(x, y).length() > city_radius:
+				continue
+			var cell := city_coords + Vector2i(x, y)
+			var tile_data: TileData = resource_layer.get_cell_tile_data(cell)
+			if tile_data == null:
+				continue
+			match str(tile_data.get_custom_data("resource_type")):
+				"food":
+					food_production += 1
+				"wood":
+					wood_production += 1
+				"stone":
+					stone_production += 1
+				"steel":
+					steel_production += 1
+
 func set_city_owner(new_city_owner:Player):
 	city_owner=new_city_owner
 	flag.modulate=new_city_owner.flag_color
@@ -122,17 +148,10 @@ func set_city_radius(new_radius: int):
 	resource_scan_area_shape.radius=city_radius*MapInfo.CELL_SIZE
 	
 #scan city area for resources, check type and increase production for found resources
-func _on_area_2d_body_shape_entered(body_rid: RID, _body: Node2D, _body_shape_index: int, _local_shape_index: int) -> void:
-	var cell:Vector2i=(resource_layer.get_coords_for_body_rid(body_rid))
-	var tile_data:TileData=resource_layer.get_cell_tile_data(cell)
-	if tile_data==null:
+func _on_area_2d_body_shape_entered(_body_rid: RID, _body: Node2D, _body_shape_index: int, _local_shape_index: int) -> void:
+	if resource_layer == null:
 		return
-	var resource_type:String=tile_data.get_custom_data("resource_type")
-	match resource_type:
-		"food":food_production+=1
-		"wood":wood_production+=1
-		"stone":stone_production+=1
-		"steel":steel_production+=1
+	recalculate_resource_production()
 
 func update_city_info() -> void:
 	var buildings_gold_production = 0
