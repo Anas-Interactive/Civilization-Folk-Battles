@@ -213,6 +213,13 @@ func set_city_name(new_city_name: String):
 func set_city_radius(new_radius: int):
 	city_radius = new_radius
 	resource_scan_area_shape.radius=city_radius*MapInfo.CELL_SIZE
+
+func restore_saved_health(saved_health: int, saved_max_health: int) -> void:
+	max_city_health = saved_max_health
+	city_health = saved_health
+	if health_bar != null:
+		health_bar.max_value = max_city_health
+		health_bar.value = city_health
 	
 #scan city area for resources, check type and increase production for found resources
 func _on_area_2d_body_shape_entered(_body_rid: RID, _body: Node2D, _body_shape_index: int, _local_shape_index: int) -> void:

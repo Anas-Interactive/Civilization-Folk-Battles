@@ -111,11 +111,15 @@ func reload_city(saved_city: City) -> void:
 	var players_manager: PlayersManager = get_tree().get_first_node_in_group("players")
 	var saved_city_owner: Player = players_manager.players[saved_city.city_owner.player_id]
 	add_city(saved_city.city_coords, saved_city_owner, saved_city.city_name)
-	cities[cities.size()-1].set_city_radius(saved_city.city_radius)
-	cities[cities.size()-1].city_health = saved_city.city_health
-	cities[cities.size()-1].max_city_health = saved_city.max_city_health
-	cities[cities.size()-1].building_limit = saved_city.building_limit
-	cities[cities.size()-1].buildings = saved_city.buildings
-	cities[cities.size()-1].city_level = saved_city.city_level
-	cities[cities.size()-1].fog_disperser.set_radius(saved_city.city_radius)
-	cities[cities.size()-1].texture = saved_city.texture
+	var restored_city: City = cities[cities.size()-1]
+	restored_city.set_city_radius(saved_city.city_radius)
+	restored_city.building_limit = saved_city.building_limit
+	restored_city.buildings = saved_city.buildings
+	restored_city.city_level = saved_city.city_level
+	restored_city.fog_disperser.set_radius(saved_city.city_radius)
+	restored_city.texture = saved_city.texture
+	restored_city.call_deferred(
+		"restore_saved_health",
+		saved_city.city_health,
+		saved_city.max_city_health
+	)
