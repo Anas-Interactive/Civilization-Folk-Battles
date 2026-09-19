@@ -413,7 +413,8 @@ func unit_attack(unit, pos):
 				unit.sprite.play("Attack")
 				await unit.sprite.animation_finished
 				unit.sprite.play("Idle")
-				city.take_damage(unit.attack)
+				var players_manager: PlayersManager = get_tree().get_first_node_in_group("players")
+				city.take_damage(unit.attack, players_manager.players[unit.unit_owner_id])
 				print("attack city")
 				return true
 		

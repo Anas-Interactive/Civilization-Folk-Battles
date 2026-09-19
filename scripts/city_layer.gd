@@ -4,6 +4,7 @@ const city_scene = preload("res://scenes/city.tscn")
 
 ## Emitted when a city is destroyed
 signal city_destroyed()
+signal city_owner_changed()
 
 var cities: Array[City] = []
 
@@ -31,6 +32,7 @@ func add_city(coords: Vector2i, city_owner: Player, city_name = "") -> void:
 	new_city.position = map_to_local(coords)
 	_reveal_city_area(new_city)
 	new_city.destroyed.connect(_on_city_destroyed)
+	new_city.owner_changed.connect(_on_city_owner_changed)
 
 func _reveal_city_area(city: City) -> void:
 	for x in range(-city.city_radius, city.city_radius + 1):
@@ -43,6 +45,9 @@ func _reveal_city_area(city: City) -> void:
 func _on_city_destroyed(city:City):
 	await city.tree_exited
 	city_destroyed.emit()
+
+func _on_city_owner_changed(_city: City) -> void:
+	city_owner_changed.emit()
 
 ## Creates the first city for given player
 func create_initial_city(map_layer:MapLayer, resource_layer:ResourceLayer, city_owner:Player,max_attempts:int=100):

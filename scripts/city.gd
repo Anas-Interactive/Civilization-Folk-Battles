@@ -12,6 +12,7 @@ class_name City
 
 ## Emitted when the [City] is destroyed :(
 signal destroyed(city:City)
+signal owner_changed(city:City)
 
 @onready var name_label:Label=$Label
 @onready var fog_disperser:CityFogDisperser=$CityFogDisperser
@@ -86,14 +87,23 @@ func _ready() -> void:
 	health_bar.value = city_health
 	call_deferred("recalculate_resource_production")
 
-func take_damage(dmg_points:int)->void:
+func take_damage(dmg_points:int, attacking_player: Player = null)->void:
 	city_health-=dmg_points
 	if city_health<=0:
+		if attacking_player != null and attacking_player != city_owner:
+			capture(attacking_player)
+			return
 		var current_player: Player = get_tree().get_first_node_in_group("players").current_player
 		current_player.gold += 20
 		UISoundPlayer.play_sound(load("res://audio/destroy_building.ogg"))
 		destroyed.emit(self)
 		queue_free()
+
+func capture(new_owner: Player) -> void:
+	city_owner = new_owner
+	city_health = max(1, int(max_city_health * 0.5))
+	flag.modulate = new_owner.flag_color
+	owner_changed.emit(self)
 
 #collect resources produced by the city
 #and give them to the city owner
