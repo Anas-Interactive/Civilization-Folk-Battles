@@ -99,7 +99,7 @@ func move_to(target_hex: Vector2, unit_layer: UnitLayer) -> bool:
 
 		sprite.play("Walk")
 		audio_player.play()
-		tween.tween_property(self,"position",unit_layer.map_to_local(target_hex), move_time)
+		tween.tween_method(_update_movement_fog.bind(unit_layer), position, target_position, move_time)
 		is_moving=true
 		tween.finished.connect(func():
 			sprite.play("Idle")
@@ -111,6 +111,10 @@ func move_to(target_hex: Vector2, unit_layer: UnitLayer) -> bool:
 		fog_dispenser_scene.reveal_fog_area()
 		return true
 	return false
+
+func _update_movement_fog(movement_position: Vector2, _unit_layer: UnitLayer) -> void:
+	position = movement_position
+	fog_dispenser_scene.reveal_fog_area()
 		
 func takeDamage(damage: int):
 	var damageTaken = max(damage - defense, 1)

@@ -16,6 +16,7 @@ extends Control
 
 @onready var turn_label = $CenterBottom/TurnLabel
 @onready var action_info_label = $ActionInfo/ActionLabel
+var action_notification_id := 0
 
 signal open_settings
 signal open_actions_menu
@@ -51,24 +52,26 @@ func update_turn_label(string: String, color: Color):
 	turn_label.modulate = color
 	
 func show_action_info(action_text: String, color: Color = Color.WHITE):
+	action_notification_id += 1
 	action_info_label.text = str("        ", action_text, "        ")
 	action_info_label.modulate = color
 	action_info.visible = true
 	
 func hide_action_info():
+	action_notification_id += 1
+	action_info_label.text = ""
 	action_info.visible = false
 	
 ## Use this to display temporary messages
 func update_action_info(action_text: String, color: Color = Color.WHITE, time: int = 1):
-	var old_text = action_info_label.text
-	var old_color = action_info_label.modulate
+	action_notification_id += 1
+	var notification_id := action_notification_id
 	action_info_label.text = str("        ", action_text, "        ")
 	action_info_label.modulate = color
 	action_info.visible = true
 	await get_tree().create_timer(time).timeout
-	action_info_label.text = old_text
-	action_info_label.modulate = old_color
-	if old_text == "":
+	if notification_id == action_notification_id:
+		action_info_label.text = ""
 		action_info.visible = false
 
 ## Turns off ui visibility except for action info
