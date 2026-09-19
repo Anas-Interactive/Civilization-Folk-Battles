@@ -66,7 +66,7 @@ anchor_bottom = 0.5
 offset_left = -408.5
 offset_top = -300.0
 offset_right = 408.5
-offset_bottom = 300.0
+offset_bottom = 330.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 3
@@ -75,9 +75,10 @@ metadata/_edit_lock_ = true
 
 [node name="Content" type="VBoxContainer" parent="Center/PanelContainer" unique_id=305319134]
 layout_mode = 2
-theme_override_constants/separation = 15
+theme_override_constants/separation = 8
 
 [node name="LoadGameButton" type="Button" parent="Center/PanelContainer/Content" unique_id=1018477307]
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
@@ -86,7 +87,7 @@ icon_alignment = 1
 script = ExtResource("4_7xoeo")
 
 [node name="AdminPassword" type="LineEdit" parent="Center/PanelContainer/Content"]
-custom_minimum_size = Vector2(260, 48)
+custom_minimum_size = Vector2(260, 44)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 2
@@ -97,6 +98,7 @@ secret = true
 alignment = 1
 
 [node name="AdminModeButton" type="Button" parent="Center/PanelContainer/Content"]
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
@@ -163,6 +165,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="MainMenuButton" type="Button" parent="Center/PanelContainer/Content" unique_id=1821356570]
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
@@ -216,16 +219,10 @@ expand_icon = true
 script = ExtResource("4_7xoeo")
 press_sound = ExtResource("8_uh88h")
 
-[node name="SaveGameButton" type="Button" parent="Center" unique_id=67729561]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -250.0
-offset_top = 95.0
-offset_right = -15.0
-offset_bottom = 150.0
-grow_horizontal = 0
+[node name="SaveGameButton" type="Button" parent="Center/PanelContainer/Content" unique_id=67729561]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 4
 focus_mode = 0
 text = "Save game"
 icon_alignment = 1
@@ -235,7 +232,7 @@ script = ExtResource("4_7xoeo")
 visible = false
 layout_mode = 1
 
-[connection signal="pressed" from="Center/SaveGameButton" to="." method="_on_save_game_button_pressed"]
+[connection signal="pressed" from="Center/PanelContainer/Content/SaveGameButton" to="." method="_on_save_game_button_pressed"]
 [connection signal="pressed" from="Center/PanelContainer/Content/LoadGameButton" to="." method="_on_load_game_button_pressed"]
 [connection signal="pressed" from="Center/PanelContainer/Content/AdminModeButton" to="." method="_on_admin_mode_button_pressed"]
 [connection signal="text_submitted" from="Center/PanelContainer/Content/AdminPassword" to="." method="_on_admin_mode_button_pressed"]

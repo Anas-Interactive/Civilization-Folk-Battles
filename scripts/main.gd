@@ -59,6 +59,7 @@ func _ready() -> void:
 	map_layer.generate_map()
 	resource_layer.set_seed(selectedSeed)
 	resource_layer.generate_resources(map_layer)
+	map_layer.generate_decorations(resource_layer)
 	fog_thick_layer.generate_fog(map_layer)
 	
 	if isLoading:

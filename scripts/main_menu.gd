@@ -47,6 +47,7 @@ func _ready() -> void:
 	ResourceLoader.load_threaded_request(load_scene)
 	texture_rect.visible = true
 	v_box_container.visible = true
+	logo.visible = false
 	prompt.visible = false
 
 
@@ -73,7 +74,7 @@ func _on_back_pressed() -> void:
 	elif(new_game_settings.visible):
 		new_game_settings.visible = false
 		v_box_container.visible = true
-		logo.visible = true
+		logo.visible = false
 		player.value = 2
 		map_size.selected = 0
 		map_seed.text = ""
@@ -168,7 +169,7 @@ func _on_prompt_window_no() -> void:
 	texture_rect.visible = true
 	v_box_container.visible = true
 	prompt.visible = false
-	logo.visible = true
+	logo.visible = false
 	player_3.visible = false
 	player_4.visible = false
 	player_1_name.text=""

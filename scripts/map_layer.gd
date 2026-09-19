@@ -4,6 +4,24 @@ class_name MapLayer
 
 var previous_cell:Vector2=Vector2(0,0)
 var noise=FastNoiseLite.new()
+var decoration_rng := RandomNumberGenerator.new()
+
+const DECORATION_TEXTURES: Dictionary = {
+	"cow": preload("res://img/essentials-4xgames-tileset/tile-animal-cow.png"),
+	"pig": preload("res://img/essentials-4xgames-tileset/tile-animal-pig.png"),
+	"sheep": preload("res://img/essentials-4xgames-tileset/tile-animal-sheep.png"),
+	"animal_hut": preload("res://img/essentials-4xgames-tileset/tile-animal-hut.png"),
+	"farm_growing": preload("res://img/essentials-4xgames-tileset/tile-farm-growing.png"),
+	"farm_ready": preload("res://img/essentials-4xgames-tileset/tile-farm-ready.png"),
+	"farm_harvested": preload("res://img/essentials-4xgames-tileset/tile-farm-harvested.png"),
+	"orchard": preload("res://img/essentials-4xgames-tileset/tile-orchard.png"),
+	"forest": preload("res://img/essentials-4xgames-tileset/tile-forest.png"),
+	"pineforest": preload("res://img/essentials-4xgames-tileset/tile-pineforest.png"),
+	"snow_mountain": preload("res://img/essentials-4xgames-tileset/snow-mountain.png"),
+	"fish": preload("res://img/essentials-4xgames-tileset/tile-fish.png"),
+	"fisherman_boat": preload("res://img/essentials-4xgames-tileset/tile-fisherman-boat.png"),
+	"village": preload("res://img/essentials-4xgames-tileset/tile-village.png")
+}
 
 @export_category("Map generation")
 ## Width of the map. Should be divisible by 16
@@ -31,10 +49,74 @@ func set_seed(new_seed: String) -> void:
 	noise.seed= map_seed
 
 func generate_map()->void:
+	clear_decorations()
 	for x in width:
 		for y in height:
 			var rand:int=int((noise.get_noise_2d(x,y)+1)*5)%5
 			set_cell(Vector2(x,y),0,Vector2(rand,0),0)
+
+func generate_decorations(resource_layer: ResourceLayer) -> void:
+	decoration_rng.seed = map_seed
+	for x in width:
+		for y in height:
+			var cell := Vector2i(x, y)
+			var terrain: String = str(terrain_dict.find_key(get_cell_atlas_coords(cell)))
+			var resource: String = str(resource_layer.resource_dict.find_key(resource_layer.get_cell_atlas_coords(cell)))
+			if resource != "empty":
+				continue
+
+			var decoration_name: String = choose_decoration(terrain)
+			if decoration_name != "":
+				add_decoration(cell, DECORATION_TEXTURES[decoration_name] as Texture2D)
+
+func choose_decoration(terrain: String) -> String:
+	var roll := decoration_rng.randf()
+	if terrain == "ocean":
+		if roll < 0.035:
+			return "fish"
+		if roll < 0.045:
+			return "fisherman_boat"
+	elif terrain == "grass":
+		if roll < 0.035:
+			return "cow"
+		if roll < 0.065:
+			return "pig"
+		if roll < 0.09:
+			return "sheep"
+		if roll < 0.105:
+			return "animal_hut"
+		if roll < 0.125:
+			return "farm_growing"
+		if roll < 0.14:
+			return "farm_ready"
+		if roll < 0.15:
+			return "farm_harvested"
+		if roll < 0.165:
+			return "orchard"
+		if roll < 0.175:
+			return "village"
+		if roll < 0.225:
+			return "forest"
+	elif terrain == "snow" and roll < 0.16:
+		return "snow_mountain"
+	elif terrain == "desert" and roll < 0.025:
+		return "animal_hut"
+	return ""
+
+func add_decoration(cell: Vector2i, texture: Texture2D) -> void:
+	var decoration := Sprite2D.new()
+	decoration.name = "MapDecoration"
+	decoration.texture = texture
+	decoration.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	decoration.scale = Vector2(0.5, 0.5)
+	decoration.position = map_to_local(cell)
+	decoration.z_index = 1
+	add_child(decoration)
+
+func clear_decorations() -> void:
+	for child in get_children():
+		if child.name == "MapDecoration":
+			child.queue_free()
 					
 func reload(saved_map_layer: MapLayer):
 	self.noise = saved_map_layer.noise
