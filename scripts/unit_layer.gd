@@ -53,6 +53,7 @@ func switch_unit_fog(currentPlayer: Player) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	var player_manager : PlayersManager = get_tree().get_first_node_in_group("players")
 	var current_player_id : int = player_manager.current_player_id
+	var current_player: Player = player_manager.current_player
 	if event is InputEventScreenTouch:
 		global_clicked = get_global_mouse_position()
 		if event.is_pressed():
@@ -63,14 +64,15 @@ func _unhandled_input(event: InputEvent) -> void:
 			#check if instance is valid to make sure the selected unit still exists
 			if (is_instance_valid(selected_unit) and selected_unit 
 			and selected_unit.unit_owner_id == current_player_id
-			and player_manager.current_player.energy > 0
+			and (current_player.admin_mode or current_player.energy > 0)
 			):
 				selected_unit = null
-				player_manager.current_player.energy -= 1
+				if not current_player.admin_mode:
+					current_player.energy -= 1
 				var unit_moveed = await backup_unit.move_to(pos_clicked, self)
 				var unit_attacked = await unit_attack(backup_unit, pos_clicked)
-				if not unit_moveed and not unit_attacked:
-					player_manager.current_player.energy += 1
+				if not current_player.admin_mode and not unit_moveed and not unit_attacked:
+					current_player.energy += 1
 			else:
 				clear_highlight()
 				selected_unit = get_unit_at_position(pos_clicked)
@@ -81,7 +83,7 @@ func _unhandled_input(event: InputEvent) -> void:
 					unit_selected.emit(unit_info)
 				if (is_instance_valid(selected_unit) and selected_unit 
 				and selected_unit.unit_owner_id == current_player_id
-				and player_manager.current_player.energy > 0):
+				and (current_player.admin_mode or current_player.energy > 0)):
 					highlight_possible_moves(selected_unit, pos_clicked)
 					highlight_enemy_targets(selected_unit, pos_clicked)
 

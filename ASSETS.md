@@ -1,9 +1,9 @@
 # Assets used in this project
-    2D:
-    - Essentials: 4X Strategy Hex Tileset by ViNk Games https://vinkgames.itch.io/essentials-4x-strategy-tiles
-    - Fantasy Hex Tiles by CuddlyClover https://cuddlyclover.itch.io/fantasy-hex-tiles
-    - Fantasy AI Structure by AlanFrijns https://pixabay.com/pl/photos/fantazja-budynki-architektura-7555146/
-    - Shikashi's Fantasy Icons by shikashipx https://shikashipx.itch.io/shikashis-fantasy-icons-pack
+	2D:
+	- Essentials: 4X Strategy Hex Tileset by ViNk Games https://vinkgames.itch.io/essentials-4x-strategy-tiles
+	- Fantasy Hex Tiles by CuddlyClover https://cuddlyclover.itch.io/fantasy-hex-tiles
+	- Fantasy AI Structure by AlanFrijns https://pixabay.com/pl/photos/fantazja-budynki-architektura-7555146/
+	- Shikashi's Fantasy Icons by shikashipx https://shikashipx.itch.io/shikashis-fantasy-icons-pack
     - Fantasy Minimal Pixel ARt GUI by ETA https://etahoshi.itch.io/minimal-fantasy-gui-by-eta
     - Basic Hex Tile Set - 16x16 https://opengameart.org/content/basic-hex-tile-set-16x16
     - Basic Hex Tile Set Plus - 16x16 by pistachio https://opengameart.org/content/basic-hex-tile-set-plus-16x16

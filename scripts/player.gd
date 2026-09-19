@@ -2,6 +2,7 @@ extends Node
 class_name Player
 
 const ADMIN_RESOURCE_AMOUNT := 999999
+const ADMIN_ENERGY_AMOUNT := 999999
 
 signal resource_value_changed(resource: String, value: int)
 signal energy_value_changed(energy: int, max_energy: int)
@@ -83,6 +84,8 @@ var admin_mode := false
 
 func enable_admin_mode() -> void:
 	admin_mode = true
+	max_energy = ADMIN_ENERGY_AMOUNT
+	energy = ADMIN_ENERGY_AMOUNT
 	gold = ADMIN_RESOURCE_AMOUNT
 	wood = ADMIN_RESOURCE_AMOUNT
 	stone = ADMIN_RESOURCE_AMOUNT
