@@ -51,18 +51,26 @@ func generate_map()->void:
 	for x in width:
 		for y in height:
 			var rand:int=int((noise.get_noise_2d(x,y)+1)*5)%5
-			set_cell(Vector2(x,y),0,Vector2(rand,0),0)
+			set_cell(Vector2i(x,y),0,Vector2i(rand,0),0)
 
 func generate_decorations(resource_layer: ResourceLayer) -> void:
 	decoration_rng.seed = map_seed
+	var terrain_by_coords: Dictionary = {}
+	for terrain_name in terrain_dict:
+		terrain_by_coords[terrain_dict[terrain_name]] = terrain_name
+
+	var resource_by_coords: Dictionary = {}
+	for resource_name in resource_layer.resource_dict:
+		resource_by_coords[resource_layer.resource_dict[resource_name]] = resource_name
+
 	for x in width:
 		for y in height:
 			var cell := Vector2i(x, y)
 			var tile_data: TileData = get_cell_tile_data(cell)
 			if tile_data == null:
 				continue
-			var terrain: String = str(terrain_dict.find_key(get_cell_atlas_coords(cell)))
-			var resource: String = str(resource_layer.resource_dict.find_key(resource_layer.get_cell_atlas_coords(cell)))
+			var terrain: String = str(terrain_by_coords.get(get_cell_atlas_coords(cell), "empty"))
+			var resource: String = str(resource_by_coords.get(resource_layer.get_cell_atlas_coords(cell), "empty"))
 			if resource != "empty":
 				continue
 			if terrain != "grass" and terrain != "snow" and terrain != "ocean" and terrain != "desert":

@@ -3,10 +3,15 @@ class_name MainMenu
 
 @onready var prompt: Control = $PromptWindow
 @onready var v_box_container: VBoxContainer = $VBoxContainer
-@onready var texture_rect: TextureRect = $TextureRect
 @onready var new_game_settings: VBoxContainer = $NewGameSettings
-@onready var logo: TextureRect = $TextureRect/logo
+@onready var logo: TextureRect = $Logo
+@onready var tagline: Label = $Tagline
+@onready var world_intro: VBoxContainer = $WorldIntro
 @onready var players_setup: VBoxContainer = $PlayersSetup
+@onready var form_panel: Panel = $FormPanel
+@onready var main_menu_panel: PanelContainer = $MenuPanel
+@onready var tutorial: Control = $Tutorial
+@onready var player_grid: GridContainer = $PlayersSetup/VBoxContainer
 
 @onready var player: SpinBox = $NewGameSettings/Player
 @onready var map_size: OptionButton = $NewGameSettings/HBoxContainer2/MapSize
@@ -27,34 +32,53 @@ class_name MainMenu
 
 
 @onready var start: SoundButton = $PlayersSetup/Buttons/Start
-@onready var music_player = $MusicPlayer
+@onready var music_player: AudioStreamPlayer = $AudioStreamPlayer
 
-var main_menu_music = preload("res://audio/main_menu/3. Frostfire.ogg")
+const MAIN_MENU_MUSIC_PATH := "res://audio/main_menu/3. Frostfire.ogg"
 
 var MAIN = load("res://scenes/main.tscn")
 var save_path = FilePaths.save_path
 
-enum Prompt_Type {NEW_GAME_INFO, NEW_GAME, LOAD_GAME}
+enum Prompt_Type {NEW_GAME, LOAD_GAME}
 var prompt_type = null
 var load_scene = "res://scenes/ui/loading_screen.tscn"
 var player_names = []
 var colors = []
+var guide_for_new_game := false
 
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	ResourceLoader.load_threaded_request(load_scene)
-	texture_rect.visible = true
+	var main_menu_music := ResourceLoader.load(MAIN_MENU_MUSIC_PATH) as AudioStream
+	if main_menu_music == null:
+		push_error("Could not load main menu music: " + MAIN_MENU_MUSIC_PATH)
+		return
+
+	music_player.stream = main_menu_music
+	music_player.volume_db = -15.0
+	music_player.play()
+	main_menu_panel.visible = true
 	v_box_container.visible = true
-	logo.visible = false
+	logo.visible = true
+	tagline.visible = true
+	world_intro.visible = main_menu_panel.visible
 	prompt.visible = false
+	form_panel.visible = false
+	get_viewport().size_changed.connect(_on_viewport_size_changed)
+	_on_viewport_size_changed()
+	$VBoxContainer/NewGame.grab_focus()
 
 
 
 func _on_new_game_pressed() -> void:
+	main_menu_panel.visible = false
 	v_box_container.visible = false
 	logo.visible = false
+	tagline.visible = false
+	world_intro.visible = false
+	form_panel.visible = true
 	new_game_settings.visible = true
 
 func _on_back_pressed() -> void:
@@ -73,8 +97,12 @@ func _on_back_pressed() -> void:
 		player_4_color_picker.color = Color.WHITE
 	elif(new_game_settings.visible):
 		new_game_settings.visible = false
+		form_panel.visible = false
+		main_menu_panel.visible = true
 		v_box_container.visible = true
-		logo.visible = false
+		logo.visible = true
+		tagline.visible = true
+		world_intro.visible = main_menu_panel.visible
 		player.value = 2
 		map_size.selected = 0
 		map_seed.text = ""
@@ -110,48 +138,25 @@ func check_validation_of_players():
 		start.disabled = false
 
 func _on_start_pressed() -> void:
-	prompt.setPrompt(
-		"PLAYER GUIDE\n\n" +
-		"THE GOAL\n" +
-		"Build a strong civilization, expand across the map, and defeat your opponents by capturing or destroying their cities.\n\n" +
-		"YOUR TURN\n" +
-		"Explore the map with your units, spend energy on actions, manage your resources, and press End Turn when you are finished. Other players then take their turns.\n\n" +
-		"CITIES AND LOCATION\n" +
-		"Build cities on revealed land. A city collects income every turn from its biome, nearby resource deposits, and useful decorations within its radius. Good locations are more valuable than random locations.\n\n" +
-		"BIOMES\n" +
-		"Grass: excellent food and good wood.\n" +
-		"Desert: low food and wood, but better stone and gold.\n" +
-		"Mountain: excellent stone and steel, but low food and wood.\n" +
-		"Snow: good stone and steel, but low food and wood.\n" +
-		"Ocean: cannot hold cities, but nearby fish can support coastal cities.\n\n" +
-		"RESOURCES\n" +
-		"Nearby forests, wheat, fish, stone, ore, and animals increase the matching city economy. Villages provide gold. Farms, animal huts, and orchards provide food; orchards also provide wood. Production never falls below 1.\n\n" +
-		"BUILDINGS\n" +
-		"Open a city and choose Build to construct buildings. Buildings cost resources, remain inside that city, and can produce extra gold, food, wood, stone, or steel every turn. Choose buildings that strengthen the city’s biome and its role in your economy.\n\n" +
-		"UNITS AND COMBAT\n" +
-		"Recruit soldiers from your cities, move them through the highlighted tiles, and attack enemy units or cities. Capturing an enemy city gives you its territory and production.\n\n" +
-		"FOG AND EXPLORATION\n" +
-		"Unexplored areas are hidden. Cities and moving units reveal the map around them, so explore before choosing your next city location.\n\n" +
-		"TIP: Plan cities around several nearby advantages instead of placing them wherever you first arrive.",
-		true
-	)
-	prompt_type = Prompt_Type.NEW_GAME_INFO
 	v_box_container.visible = false
-	texture_rect.visible = false
+	logo.visible = false
+	tagline.visible = false
+	world_intro.visible = false
 	new_game_settings.visible = false
 	players_setup.visible = false
-	prompt.visible = true	
+	guide_for_new_game = true
+	tutorial.open(true)
 
 func _on_next_pressed() -> void:
-	var ui_input_event = InputEventAction.new()
-	ui_input_event.action = "ui_text_submit"
-	ui_input_event.pressed = true
 	check_validation_of_players()
 	new_game_settings.visible = false
+	logo.visible = false
+	form_panel.visible = true
 	if (player.value < 2):
 		player.value = 2
 	if (player.value > 4):
 		player.value = 4
+	player_grid.columns = 1 if get_viewport_rect().size.x < 800 else 2
 		
 	if player.value == 3:
 		player_3.visible = true
@@ -168,7 +173,11 @@ func _on_load_game_pressed() -> void:
 		prompt.setPrompt("Game save not found.", true)
 	prompt_type = Prompt_Type.LOAD_GAME
 	v_box_container.visible = false
-	texture_rect.visible = false
+	logo.visible = false
+	tagline.visible = false
+	world_intro.visible = false
+	form_panel.visible = false
+	main_menu_panel.visible = false
 	prompt.visible = true
 		
 func _on_text_changed(_new_text: String) -> void:
@@ -184,20 +193,22 @@ func _on_map_size_item_selected(index: int) -> void:
 		player.value = 3
 	elif index == 2:
 		player.value = 4
+	check_validation_of_players()
 
 func _on_exit_pressed() -> void:
 	get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
 	get_tree().quit(0)
 
 func _on_prompt_window_no() -> void:
-	if prompt_type == Prompt_Type.NEW_GAME_INFO:
-		prompt.setPrompt("Do you want to start a new game?")
-		prompt_type = Prompt_Type.NEW_GAME
-		return
-	texture_rect.visible = true
+	form_panel.visible = false
+	main_menu_panel.visible = true
+	new_game_settings.visible = false
+	players_setup.visible = false
 	v_box_container.visible = true
+	logo.visible = true
+	tagline.visible = true
+	world_intro.visible = true
 	prompt.visible = false
-	logo.visible = false
 	player_3.visible = false
 	player_4.visible = false
 	player_1_name.text=""
@@ -248,3 +259,76 @@ func _on_prompt_window_yes() -> void:
 
 func _on_credits_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/ui/credits_screen.tscn")
+
+func _on_how_to_play_pressed() -> void:
+	tutorial.open()
+
+func _on_guide_completed() -> void:
+	if not guide_for_new_game:
+		return
+
+	guide_for_new_game = false
+	prompt.setPrompt("Are you ready to start your new game?")
+	prompt_type = Prompt_Type.NEW_GAME
+	prompt.visible = true
+
+func _on_guide_closed() -> void:
+	if not guide_for_new_game:
+		return
+
+	guide_for_new_game = false
+	players_setup.visible = true
+
+func _on_viewport_size_changed() -> void:
+	var is_compact := get_viewport_rect().size.x < 800
+
+	if is_compact:
+		$MenuPanel.anchor_left = 0.03
+		$MenuPanel.anchor_right = 0.97
+		$MenuPanel.anchor_top = 0.04
+		$MenuPanel.anchor_bottom = 0.96
+		$Logo.anchor_left = 0.2
+		$Logo.anchor_right = 0.8
+		$Logo.anchor_top = 0.02
+		$Logo.anchor_bottom = 0.23
+		$Tagline.anchor_left = 0.06
+		$Tagline.anchor_right = 0.94
+		$Tagline.anchor_top = 0.22
+		$Tagline.anchor_bottom = 0.29
+		world_intro.visible = false
+		v_box_container.anchor_left = 0.08
+		v_box_container.anchor_right = 0.92
+		v_box_container.anchor_top = 0.30
+		v_box_container.anchor_bottom = 0.92
+		form_panel.anchor_left = 0.03
+		form_panel.anchor_right = 0.97
+		new_game_settings.anchor_left = 0.06
+		new_game_settings.anchor_right = 0.94
+		players_setup.anchor_left = 0.06
+		players_setup.anchor_right = 0.94
+	else:
+		$MenuPanel.anchor_left = 0.035
+		$MenuPanel.anchor_right = 0.36
+		$MenuPanel.anchor_top = 0.055
+		$MenuPanel.anchor_bottom = 0.945
+		$Logo.anchor_left = 0.065
+		$Logo.anchor_right = 0.33
+		$Logo.anchor_top = 0.035
+		$Logo.anchor_bottom = 0.29
+		$Tagline.anchor_left = 0.045
+		$Tagline.anchor_right = 0.35
+		$Tagline.anchor_top = 0.265
+		$Tagline.anchor_bottom = 0.33
+		world_intro.visible = main_menu_panel.visible
+		v_box_container.anchor_left = 0.055
+		v_box_container.anchor_right = 0.34
+		v_box_container.anchor_top = 0.34
+		v_box_container.anchor_bottom = 0.92
+		form_panel.anchor_left = 0.16
+		form_panel.anchor_right = 0.84
+		new_game_settings.anchor_left = 0.20
+		new_game_settings.anchor_right = 0.80
+		players_setup.anchor_left = 0.20
+		players_setup.anchor_right = 0.80
+
+	player_grid.columns = 1 if is_compact else 2

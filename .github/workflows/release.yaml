@@ -7,7 +7,8 @@ on:
 jobs:
   publish_apk:
     runs-on: ubuntu-latest
-    permissions: write-all
+    permissions:
+      contents: write
     name: Publish apk
     steps:
       - name: Checkout
@@ -22,14 +23,18 @@ jobs:
       - name: Setup android
         uses: android-actions/setup-android@v3
 
+      - name: Create export directory
+        run: mkdir -p builds
+
       - name: Export game
         id: export
         uses: firebelley/godot-export@v6.0.0
         with:
-          godot_executable_download_url: https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip
-          godot_export_templates_download_url: https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz
+          godot_executable_download_url: https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          godot_export_templates_download_url: https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz
           export_debug: true
-          archive_output: true
+          use_preset_export_path: true
+          presets_to_export: Civilization Folk Battles Android
           relative_project_path: ./
       
       - name: Publish apk
@@ -38,4 +43,7 @@ jobs:
           allowUpdates: true
           removeArtifacts: true
           tag: ${{ github.ref_name }}
-          artifacts: ${{ steps.export.outputs.archive_directory }}/*
+          name: Civilization Folk Battles ${{ github.ref_name }}
+          prerelease: true
+          makeLatest: false
+          artifacts: ${{ steps.export.outputs.build_directory }}/*.apk

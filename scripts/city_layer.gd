@@ -1,12 +1,14 @@
 extends TileMapLayer
 class_name CityLayer
 const city_scene = preload("res://scenes/city.tscn")
+const MIN_STARTING_CITY_DISTANCE := 5
 
 ## Emitted when a city is destroyed
 signal city_destroyed()
 signal city_owner_changed()
 
 var cities: Array[City] = []
+var initial_city_coords: Array[Vector2i] = []
 
 func _ready() -> void:
 	child_entered_tree.connect(_city_added)
@@ -50,19 +52,33 @@ func _on_city_owner_changed(_city: City) -> void:
 	city_owner_changed.emit()
 
 ## Creates the first city for given player
-func create_initial_city(map_layer:MapLayer, resource_layer:ResourceLayer, city_owner:Player,max_attempts:int=100):
-	var attempt=max_attempts
-	var city_coords=get_coords_around_cities()
-	var random_pos:Vector2i=Vector2i(randi_range(0, map_layer.width-1), randi_range(0, map_layer.height-1))
-	if random_pos not in city_coords:
-		var map_tile = map_layer.terrain_dict.find_key(map_layer.get_cell_atlas_coords(random_pos))
-		if map_tile != "ocean" and map_tile != "empty":
-			var resource=resource_layer.resource_dict.find_key(resource_layer.get_cell_atlas_coords(random_pos))
-			if resource=="empty":
-				add_city(random_pos,city_owner)
-				return
-	if attempt>0:
-		create_initial_city(map_layer,resource_layer,city_owner,attempt-1)
+func create_initial_city(map_layer:MapLayer, resource_layer:ResourceLayer, city_owner:Player) -> void:
+	var valid_coords: Array[Vector2i] = []
+	for x in range(map_layer.width):
+		for y in range(map_layer.height):
+			var coords := Vector2i(x, y)
+			var map_tile = map_layer.terrain_dict.find_key(map_layer.get_cell_atlas_coords(coords))
+			var resource = resource_layer.resource_dict.find_key(resource_layer.get_cell_atlas_coords(coords))
+			if map_tile == "ocean" or map_tile == "empty" or resource != "empty":
+				continue
+			if not _is_far_enough_from_starting_cities(coords):
+				continue
+			valid_coords.append(coords)
+
+	if valid_coords.is_empty():
+		push_error("Unable to place starting city: no eligible tile is at least %d tiles from other starting cities." % MIN_STARTING_CITY_DISTANCE)
+		return
+
+	var city_coords: Vector2i = valid_coords.pick_random()
+	add_city(city_coords, city_owner)
+	initial_city_coords.append(city_coords)
+
+func _is_far_enough_from_starting_cities(coords: Vector2i) -> bool:
+	var min_distance_squared := MIN_STARTING_CITY_DISTANCE * MIN_STARTING_CITY_DISTANCE
+	for existing_coords in initial_city_coords:
+		if (coords - existing_coords).length_squared() < min_distance_squared:
+			return false
+	return true
 
 ## Returns city at given position, returns null if no city was found
 func get_city_at_position(pos:Vector2)->City:
@@ -91,6 +107,7 @@ func clear_cities() -> void:
 	for city in self.get_children():
 		remove_child(city)
 		city.queue_free()
+	initial_city_coords.clear()
 	
 ## Called when switching turns to switch fog for cities
 func switch_city_fog(currentPlayer: Player) -> void:

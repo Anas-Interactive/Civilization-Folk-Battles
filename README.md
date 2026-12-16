@@ -1,5 +1,5 @@
-# Civ2025
-Mobile strategy game for android. Made using Godot 4.3
+# Civilization - Folk Battles
+Mobile turn-based strategy game for Android, built with Godot 4.8. This project is based on [Civ2025](https://github.com/Gamowy/Civ2025) by Patryk Gamrat.
 
 ![Game logo](https://github.com/Gamowy/Civ2025/blob/main/img/logo/logo.png)
 
@@ -13,10 +13,10 @@ Some of the game features:
 - Explore map and fight other players by recruiting units
 
 ## Installation
-To play this game you can download the latest release and install apk on your android device. Alternatively you clone this repository and open the project in godot engine.
+To try the beta, download the [v0.4-beta.1 APK](https://github.com/Anas-Interactive/Civilization-Folk-Battles/releases/download/v0.4-beta.1/Civilization-Folk-Battles.apk) and install it on an Android device. You can also clone this repository and open the project in Godot 4.8.
 
 ## Assets
-Assets used in this project with their authors can be found here: [Assets](https://github.com/Gamowy/Civ2025/blob/main/ASSETS.md)
+The original MIT license is retained. Third-party asset authors and sources are credited in [ASSETS.md](ASSETS.md); follow each asset's individual terms.
 
 ## Screenshots
 <p align="center">

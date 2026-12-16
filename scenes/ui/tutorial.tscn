@@ -1,0 +1,127 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/tutorial.gd" id="1_script"]
+[ext_resource type="Theme" path="res://resources/themes/panel_theme.tres" id="2_theme"]
+[ext_resource type="Script" path="res://scripts/ui_elements/sound_button.gd" id="3_button"]
+[ext_resource type="Texture2D" path="res://img/ui/RectangleBox_96x96.png" id="4_frame"]
+
+[sub_resource type="StyleBoxTexture" id="GuidePanelStyle"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+texture = ExtResource("4_frame")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+region_rect = Rect2(0, 0, 96, 96)
+
+[node name="Tutorial" type="Control"]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0352941, 0.027451, 0.0196078, 0.78)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(720, 500)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_theme")
+theme_override_styles/panel = SubResource("GuidePanelStyle")
+
+[node name="Content" type="VBoxContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TopRow" type="HBoxContainer" parent="Center/Panel/Content"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Center/Panel/Content/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 40
+text = "PLAYER GUIDE"
+vertical_alignment = 1
+
+[node name="Close" type="Button" parent="Center/Panel/Content/TopRow"]
+custom_minimum_size = Vector2(112, 52)
+layout_mode = 2
+focus_mode = 2
+text = "Close"
+script = ExtResource("3_button")
+
+[node name="Progress" type="Label" parent="Center/Panel/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "PAGE 1 OF 7"
+horizontal_alignment = 1
+
+[node name="Heading" type="Label" parent="Center/Panel/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.972549, 0.839216, 0.537255, 1)
+theme_override_font_sizes/font_size = 34
+text = "Build your civilization"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="Center/Panel/Content"]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 24
+text = "Learn the essentials of your first campaign."
+autowrap_mode = 2
+vertical_alignment = 1
+
+[node name="Navigation" type="HBoxContainer" parent="Center/Panel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Back" type="Button" parent="Center/Panel/Content/Navigation"]
+custom_minimum_size = Vector2(150, 56)
+layout_mode = 2
+focus_mode = 2
+text = "Back"
+script = ExtResource("3_button")
+
+[node name="Skip" type="Button" parent="Center/Panel/Content/Navigation"]
+custom_minimum_size = Vector2(150, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 2
+text = "Skip guide"
+script = ExtResource("3_button")
+
+[node name="Next" type="Button" parent="Center/Panel/Content/Navigation"]
+custom_minimum_size = Vector2(200, 56)
+layout_mode = 2
+focus_mode = 2
+text = "Next"
+script = ExtResource("3_button")
+
+[connection signal="pressed" from="Center/Panel/Content/TopRow/Close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="Center/Panel/Content/Navigation/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Center/Panel/Content/Navigation/Skip" to="." method="_on_skip_pressed"]
+[connection signal="pressed" from="Center/Panel/Content/Navigation/Next" to="." method="_on_next_pressed"]
